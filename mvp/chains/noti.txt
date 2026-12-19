@@ -75,6 +75,9 @@ it-it-media-publications.shopfully.cloud/publications/requests/1760864_6b06ff1b-
 it-it-media-publications.shopfully.cloud/publications/requests/1765356_6b13014d-10c8-4d66-a5cc-005943be90da_2026-12-04-19-07-09.pdf
 it-it-media-publications.shopfully.cloud/publications/requests/1778323_6b1c22fc-fe18-4090-b614-007a43be90da_2026-12-11-17-21-16.pdf
 journalextra.dm-drogeriemarkt.it/jex_dicembre_2_24-11_ita_
+kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-albano-laziale-19-12-2026-9638749
+kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-cesar-vol-18-21-12-2026-9638760
+kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-roma-19-12-2026-9638646
 kimbino.it/eurospin/eurospin-volantino-04-01-2027-9638750
 kimbino.it/ipercoop/ipercoop-volantino-17-12-2026-9638675
 kimbino.it/ipercoop/ipercoop-volantino-expert-11-12-2026-9638343
@@ -84,6 +87,7 @@ kimbino.it/penny
 kimbino.it/penny/penny-volantino-17-12-2026-9638662
 kimbino.it/penny/penny-volantino-da-giovedi-03-12-2026-6175703
 kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702
+kimbino.it/unes/unes-volantino-16-12-2026-9638670
 lidl.it/c/volantino-lidl/s10018048
 lidl.it/l/it/volantini/fatti-numeri-e-storie-magazine-di-sostenibilita/ar/0
 lidl.it/l/it/volantini/i-viaggi-del-mese-lidl-viaggi-728e17/ar/0
