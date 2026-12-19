@@ -1,0 +1,103 @@
+# Generato da esporta_pubblico.py: non modificare qui.
+name: Carica volantino
+run-name: "Carica volantino · ${{ inputs.find || inputs.chain || inputs.url || 'valori salvati' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link della pagina del volantino (più link separati da spazio)"
+        default: ""
+      chain:
+        description: "Nome della catena (vuoto = ricavato dal sito)"
+        default: ""
+      max_pages:
+        description: "Quante volte sfogliare al massimo"
+        default: "60"
+      find:
+        description: "Catene di cui cercare da soli i volantini in corso, separate da virgola (es. Esselunga, Lidl, Ipercoop)"
+        default: ""
+      place:
+        description: "Luogo per i siti che lo chiedono (vuoto = quello della catena in chains/flyer-sources.json)"
+        default: ""
+      mode:
+        description: "Modalità: auto (predefinita della catena), website (URL supermercato), official (volantino ufficiale), preview (anteprima)"
+        type: choice
+        options: [auto, website, official, preview]
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anteprime-volantini
+  cancel-in-progress: false
+
+jobs:
+  volantini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - name: Librerie e anteprime già scaricate (per saltarle)
+        run: |
+          git fetch -q --depth=1 origin anteprime:refs/remotes/origin/anteprime & G=$!
+          pip install -q --break-system-packages playwright pillow pymupdf
+          wait $G || echo "Ramo anteprime non ancora presente"
+      - name: Cerca e scarica i volantini
+        env:
+          URL: ${{ github.event.inputs.url }}
+          CHAIN: ${{ github.event.inputs.chain }}
+          MAXP: ${{ github.event.inputs.max_pages }}
+          FIND: ${{ github.event.inputs.find }}
+          PLACE: ${{ github.event.inputs.place }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: python3 -u mvp/scripts/lotto_volantini.py "$RUNNER_TEMP/nuove"
+      - name: Salva sul ramo anteprime
+        if: ${{ always() }}
+        env:
+          NUOVE: ${{ runner.temp }}/nuove
+          TITOLO: ${{ github.event.inputs.find || github.event.inputs.url || 'valori salvati' }}
+        run: |
+          [ -d "$NUOVE" ] || { echo "Niente da salvare"; exit 0; }
+          cp mvp/flyer_modes.py mvp/chains/flyer-sources.json "$RUNNER_TEMP/"      # dopo il cambio di ramo non ci sono più
+          git checkout -q -f -B anteprime refs/remotes/origin/anteprime || git checkout --orphan anteprime
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # unisce le cartelle dei lavori (stesso nome = suffisso -2, -3…; i riepiloghi trova-<data> si uniscono);
+          # il ramo tiene solo le anteprime degli ultimi 5 giorni, in un unico commit senza storia
+          python3 - <<'EOF'
+          import datetime, os, pathlib, re, shutil
+          dest = pathlib.Path("mvp/anteprime"); dest.mkdir(parents=True, exist_ok=True)
+          n = 0
+          for art in sorted(pathlib.Path(os.environ["NUOVE"]).glob("*")):
+              for d in sorted(p for p in art.iterdir() if p.is_dir()):
+                  if d.name == "outcomes":          # esiti delle modalità: uniti sotto in mode-history.json
+                      continue
+                  if d.name.startswith("trova-"):
+                      (dest / d.name).mkdir(exist_ok=True)
+                      for f in d.iterdir(): shutil.copy2(f, dest / d.name / f.name)
+                      continue
+                  # nome <catena>-<AAAA-MM-GG>-tNN: tNN = numero del volantino scaricato quel giorno per la catena
+                  base = re.sub(r"-t?\d+$", "", d.name) if re.search(r"\d{4}-\d{2}-\d{2}-t?\d+$", d.name) else d.name
+                  k = 1
+                  while (t := dest / f"{base}-t{k:02d}").exists() or (k == 1 and (dest / base).exists()):
+                      k += 1
+                  shutil.copytree(d, t); n += 1; print("Nuova anteprima:", t.name)
+          print("Anteprime nuove:", n)
+          lim = (datetime.date.today() - datetime.timedelta(days=5)).isoformat()
+          for d in dest.glob("*"):
+              m = re.search(r"(\d{4}-\d{2}-\d{2})(?:-t?\d+)?$", d.name)
+              if d.is_dir() and m and m.group(1) < lim:
+                  shutil.rmtree(d); print("Anteprima tolta (più di 5 giorni):", d.name)
+          EOF
+          python3 "$RUNNER_TEMP/flyer_modes.py" merge "$NUOVE" mvp/anteprime/mode-history.json "$RUNNER_TEMP/flyer-sources.json"
+          # GitHub rifiuta i file oltre 100 MB (es. PDF Aldi da 137 MB) e con loro tutto il salvataggio: le pagine pNN.jpg restano
+          find mvp/anteprime -type f -size +95M -print -delete
+          git checkout --orphan anteprime-nuovo
+          git rm -r -q --cached . || true
+          git add -A mvp/anteprime
+          git commit -q -m "Carica volantino: $TITOLO" || { echo "Niente di nuovo da salvare"; exit 0; }
+          git push --force origin HEAD:anteprime

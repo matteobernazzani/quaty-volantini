@@ -1,0 +1,321 @@
+{
+ "Esselunga": {
+  "metodo": "pdf",
+  "domini": [
+   "esselunga.it"
+  ],
+  "pagina": "https://www.esselunga.it/it-it/promozioni/volantini.esselunga-di-broni.bro.html",
+  "link_volantino": "esselunga\\.it/cdn/volantini/promozioni-[^/]+/Zona1-SS-Vol1/.+\\.pdf$",
+  "massimo": 8,
+  "modes": {
+   "website": {},
+   "preview": {
+    "pagina": "https://www.scontrinofelice.it/volantini/",
+    "link_volantino": "anteprima-(?:nuovo-)?volantino-esselunga/?$",
+    "metodo": "scontrinofelice"
+   }
+  },
+  "link_costruito": {
+   "regex": "volantini/volantino\\.[a-z0-9-]+\\.\\d{4}\\.\\d+\\.([A-Za-z0-9]+)\\.ss\\.1\\.html",
+   "url": "https://www.esselunga.it/cdn/volantini/promozioni-{0}/Zona1-SS-Vol1/files/assets/common/downloads/volantino_esselunga.pdf"
+  },
+  "luogo": "Zona 1 (Lombardia, Parma, Piacenza, Tortona): pagina del negozio di Broni"
+ },
+ "Lidl": {
+  "metodo": "browser-luogo",
+  "domini": [
+   "lidl.it"
+  ],
+  "pagina": "https://www.lidl.it/c/volantino-lidl/s10018048",
+  "link_volantino": "lidl\\.it/l/it/volantini/",
+  "escludi": "viaggi|magazine-di-sostenibilita",
+  "luogo": "Milano",
+  "massimo": 4,
+  "modes": {
+   "default": "official",
+   "website": {},
+   "official": {
+    "from_preview": "https://www.lidl.it/l/it/volantini/offerte-valide-dal-{d1}-{m1}-al-{d2}-{m2}-volantino-settimanale-KA/view/flyer/page/1"
+   },
+   "preview": {
+    "pagina": "https://www.scontrinofelice.it/volantini/",
+    "link_volantino": "anteprima-(?:nuovo-)?volantino-lidl/?$",
+    "metodo": "scontrinofelice"
+   }
+  }
+ },
+ "Ipercoop": {
+  "metodo": "volantinopiu",
+  "domini": [
+   "volantinopiu.com",
+   "e-coop.it"
+  ],
+  "pagina": "https://ipercoop.volantinopiu.com/",
+  "link_volantino": "volantinopiu\\.com/(?:volantino\\d+pv9\\.html|redirect\\d+\\.html\\?id_pv=9$)",
+  "segui": "negozi\\.volantinopiu\\.com/ccno-",
+  "segui_max": 1,
+  "luogo": "Milano viale Umbria",
+  "luogo_ricerca": "Viale Umbria, Milano",
+  "massimo": 10,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Arcaplanet": {
+  "metodo": "browser",
+  "domini": [
+   "arcaplanet.it",
+   "promomediaeng.it"
+  ],
+  "pagina": "https://www.arcaplanet.it/volantino-mese",
+  "link_volantino": "arcaplanet\\.it/volantino-mese\\?flyer-id=\\d+",
+  "id_volantino": "volantinoggi\\.(?:it/fr|promomediaeng\\.it/api/Resources/Flyers)/(\\d+)",
+  "massimo": 2,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Acqua e Sapone": {
+  "metodo": "browser",
+  "domini": [
+   "acquaesapone.it",
+   "issuu.com"
+  ],
+  "pagina": "https://issuu.com/acquasapone-oltrelaconvenienza",
+  "link_volantino": "issuu\\.com/acquasapone-oltrelaconvenienza/docs/a_s_cesar_[^/?#\"']+",
+  "massimo": 2,
+  "solo_schermate": true,
+  "modes": {
+   "website": {},
+   "preview": {
+    "pagina": "https://www.scontrinofelice.it/volantini/",
+    "link_volantino": "anteprima-(?:nuovo-)?volantino-acqua-e-sapone/?$",
+    "metodo": "scontrinofelice"
+   }
+  }
+ },
+ "Conad": {
+  "metodo": "browser",
+  "domini": [
+   "conad.it"
+  ],
+  "pagina": "https://www.conad.it/ricerca-negozi",
+  "link_volantino": "conad\\.it/volantini/[a-z0-9-]+",
+  "luogo": "Lombardia (punto vendita anacanId 006548)",
+  "luogo_ricerca": "Via Bernardo Quaranta 42, Milano",
+  "massimo": 8,
+  "modes": {
+   "default": "official",
+   "website": {},
+   "official": {
+    "urls": [
+     "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548"
+    ],
+    "nota": "Il link cambia a ogni volantino: incollare quello nuovo",
+    "one_time": true
+   }
+  }
+ },
+ "Aldi": {
+  "metodo": "browser",
+  "domini": [
+   "aldi.it"
+  ],
+  "pagina": "https://volantino.aldi.it/",
+  "link_volantino": "volantino\\.aldi\\.it/aldi_[a-z0-9_]+(?:/page/\\d+)?/?$",
+  "massimo": 4,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Carrefour": {
+  "metodo": "browser",
+  "domini": [
+   "carrefour.it"
+  ],
+  "pagina": "https://www.carrefour.it/volantino/ipermercato-carrefour-iper-assago-viale-milano-fiori/0417/",
+  "link_volantino": "carrefour\\.it/volantino/.+/\\d{4,}$",
+  "luogo": "Assago viale Milanofiori (Carrefour Iper, negozio 0417)",
+  "massimo": 6,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Eurospin": {
+  "metodo": "browser",
+  "domini": [
+   "eurospin.it",
+   "eurospin.com"
+  ],
+  "pagina": "https://flyer.eurospin.com/it-it/punti-vendita/milano-8",
+  "link_volantino": "flyer\\.eurospin\\.com/it-it/punti-vendita/(?:milano-8|eurospin-italia)/promozioni/[a-z0-9-]+",
+  "luogo": "Milano, via Gaetano Strigelli 16 (punto vendita milano-8)",
+  "massimo": 8,
+  "parametro_pdf": "showPdf=true",
+  "modes": {
+   "website": {},
+   "official": {
+    "urls": [
+     "https://flyer.eurospin.com/it-it/punti-vendita/milano-8/promozioni/settimana-{week}-{year}-ita"
+    ],
+    "nota": "Fresche offerte della settimana in corso"
+   },
+   "preview": {
+    "pagina": "https://www.scontrinofelice.it/volantini/",
+    "link_volantino": "anteprima-(?:nuovo-)?volantino-eurospin/?$",
+    "metodo": "scontrinofelice"
+   }
+  }
+ },
+ "MD": {
+  "metodo": "pdf",
+  "domini": [
+   "mdspa.it"
+  ],
+  "pagina": "https://www.mdspa.it/",
+  "massimo": 2,
+  "modes": {
+   "default": "preview",
+   "official": {
+    "urls": [
+     "https://www.mdspa.it/cdn/upload/presente/volantini/sud-macel-gastro/volantino.pdf"
+    ],
+    "nota": "Edizione \"sud\": può avere prezzi diversi da Milano"
+   },
+   "preview": {
+    "pagina": "https://www.scontrinofelice.it/volantini/",
+    "link_volantino": "anteprima-(?:nuovo-)?volantino-md/?$",
+    "metodo": "scontrinofelice"
+   }
+  }
+ },
+ "Iperal": {
+  "metodo": "browser",
+  "domini": [
+   "iperal.it",
+   "iperal.volantinopiu.com"
+  ],
+  "pagina": "https://www.iperal.it/promozioni/",
+  "link_volantino": "(?:iperal\\.volantinopiu\\.com/(?:volantino\\d+\\.html|ws/[a-z_]+\\.php)|cataloghi\\.iperal\\.it/books/[^/?#]+)",
+  "massimo": 8,
+  "escludi": "Viaggi|/books/ifpi",
+  "luogo": "Iperal Fuentes (negozio predefinito della pagina promozioni)",
+  "modes": {
+   "website": {}
+  }
+ },
+ "Sigma": {
+  "metodo": "browser",
+  "domini": [
+   "supersigma.com"
+  ],
+  "pagina": "https://digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni",
+  "link_volantino": "digitalflyers-ceu\\.supersigma\\.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/[a-z0-9-]+/?$",
+  "link_promozione": "https://digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/{alias}",
+  "massimo": 8,
+  "ignora_pdf": true,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Iper": {
+  "metodo": "browser",
+  "domini": [
+   "iper.it"
+  ],
+  "pagina": "https://volantini.iper.it/punti-vendita/iper-arese",
+  "link_volantino": "volantini\\.iper\\.it/punti-vendita/iper-arese/promozioni/[a-z0-9-]+/?$",
+  "link_promozione": "https://volantini.iper.it/punti-vendita/iper-arese/promozioni/{alias}",
+  "pdf_da_link": "/volantino.pdf",
+  "massimo": 8,
+  "modes": {
+   "website": {}
+  }
+ },
+ "PAM": {
+  "metodo": "volantinopiu",
+  "domini": [
+   "pampanorama.it",
+   "pam.volantinopiu.com"
+  ],
+  "pagina": "https://pam.volantinopiu.com/",
+  "link_volantino": "pam\\.volantinopiu\\.com/+volantino\\d+\\.html",
+  "massimo": 4,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Il Gigante": {
+  "metodo": "browser",
+  "domini": [
+   "ilgigante.net"
+  ],
+  "pagina": "https://ilgigante.net/cerca-punto-vendita/risultato-ricerca-punti-vendita/scheda-punto-vendita/?punto=5",
+  "link_volantino": "ilgigante\\.net/volantini/dettaglio/?\\?flyer-id=\\d+&punto=5",
+  "luogo": "Milano Lorenteggio, via Lorenteggio 3 (punto=5)",
+  "massimo": 8,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Unes": {
+  "metodo": "browser",
+  "domini": [
+   "unes.it"
+  ],
+  "pagina": "https://www.unes.it/it/volantino/63-milano",
+  "link_volantino": "spesaonline\\.unes\\.it/medias/[^/?'\"]+\\.pdf",
+  "luogo": "Milano via Vallazze 87 (63-milano)",
+  "solo_browser": true,
+  "massimo": 4,
+  "link_testo": "https://www\\.spesaonline\\.unes\\.it/medias/[^'\"\\s)]+",
+  "modes": {
+   "website": {}
+  }
+ },
+ "IN's": {
+  "metodo": "browser",
+  "domini": [
+   "insmercato.it",
+   "insmercato-cdn.it"
+  ],
+  "pagina": "https://www.insmercato.it/volantino/",
+  "link_volantino": "insmercato-cdn\\.it/insmercato/volantino/(?:\\d+/[a-z0-9]+/[A-Z]|speciali/[a-z0-9-]+)/?$",
+  "solo_browser": true,
+  "massimo": 4,
+  "link_costruito": {
+   "regex": "data-edition-(?:one|two)=\"(\\d+/[a-z0-9]+)\"",
+   "url": "https://insmercato-cdn.it/insmercato/volantino/{0}/A/"
+  },
+  "luogo": "Milano città (edizione A)",
+  "modes": {
+   "website": {}
+  }
+ },
+ "dm": {
+  "metodo": "browser",
+  "domini": [
+   "dm-drogeriemarkt.it",
+   "dm.it"
+  ],
+  "pagina": "https://www.dm-drogeriemarkt.it/",
+  "link_volantino": "journalextra\\.dm-drogeriemarkt\\.it/[a-z0-9_-]+",
+  "solo_browser": true,
+  "massimo": 4,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Penny": {
+  "metodo": "browser",
+  "domini": [
+   "penny.it"
+  ],
+  "pagina": "https://www.kimbino.it/penny/",
+  "link_volantino": "kimbino\\.it/penny/penny-volantino[a-z0-9-]*-\\d{5,}/?$",
+  "massimo": 4,
+  "modes": {
+   "website": {}
+  }
+ }
+}
