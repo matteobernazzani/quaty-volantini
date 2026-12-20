@@ -317,5 +317,20 @@
   "modes": {
    "website": {}
   }
+ },
+ "Basko": {
+  "metodo": "browser",
+  "domini": [
+   "basko.it"
+  ],
+  "pagina": "https://www.basko.it/volantino-offerte/",
+  "link_volantino": "basko\\.it/volantino-offerte/\\d+/?$",
+  "solo_browser": true,
+  "massimo": 8,
+  "kimbino": "basko",
+  "modes": {
+   "website": {}
+  },
+  "note": "Elenco volantini su basko.it/volantino-offerte/ (pagina solo JavaScript, carosello di copertine): ogni volantino è /volantino-offerte/<id> (es. 404 Natale iper, 405 Natale super, 398 Aspettando il Natale, 399 Catalogo di Natale, 402-403 Sannazzaro). Il volantino è in un riquadro incorporato con tutte le pagine come immagini (32 per Natale iper), frecce Next/Previous Page. Offerte quasi tutte 'solo con Prima Card'. Edizioni Iper e Super diverse nello stesso periodo. Anteprime: kimbino.it/basko (letta in automatico), basko.it/promo, portavolantino.it/basko, confrontavolantini.com/anteprima/anteprima-nuovo-volantino-basko (solo le prime pagine; questi tre non ancora gestiti dal processo). Basko (Genova, gruppo Sogegross): Liguria, basso Piemonte, Lombardia (Oltrepò pavese)."
  }
 }
