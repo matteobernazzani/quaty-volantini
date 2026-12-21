@@ -143,6 +143,7 @@ resourcespiu.volantinopiu.it/flyer/3/0/0/4/1/4ebdc1dc97c35c16585848c473c8d733.pd
 resourcespiu.volantinopiu.it/flyer/3/0/0/4/2/f2419a1cdc01da0de4b86ad50da485da.pdf
 resourcespiu.volantinopiu.it/flyer/3/0/0/4/3/471ebab4ce90eddb51337a0a8d668189.pdf
 scontrinofelice.it/volantini/anteprima-nuovo-volantino-esselunga
+scontrinofelice.it/volantini/anteprima-nuovo-volantino-eurospin
 scontrinofelice.it/volantini/anteprima-nuovo-volantino-md
 sha1:129149233d01ea69b07eb6498bee56738396197b
 sha1:13e427984a99c6b4ac2ea827deb907ade1f7bdfb
