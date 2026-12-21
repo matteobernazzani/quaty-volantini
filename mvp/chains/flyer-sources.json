@@ -209,14 +209,15 @@
   "domini": [
    "supersigma.com"
   ],
-  "pagina": "https://digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni",
-  "link_volantino": "digitalflyers-ceu\\.supersigma\\.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/[a-z0-9-]+/?$",
-  "link_promozione": "https://digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/{alias}",
+  "pagina": "https://digitalflyers-ceu.supersigma.com/punti-vendita/sigma-di-milano-maira/promozioni",
+  "link_volantino": "digitalflyers-ceu\\.supersigma\\.com/punti-vendita/sigma-di-milano-maira/promozioni/[a-z0-9-]+/?$",
+  "link_promozione": "https://digitalflyers-ceu.supersigma.com/punti-vendita/sigma-di-milano-maira/promozioni/{alias}",
   "massimo": 8,
   "ignora_pdf": true,
   "modes": {
    "website": {}
-  }
+  },
+  "escludi": "volantino-(ok|superstore)-"
  },
  "Iper": {
   "metodo": "browser",
@@ -328,7 +329,6 @@
   "massimo": 8,
   "modes": {
    "website": {}
-  },
-  "note": "Il sito ufficiale (basko.it/volantino-offerte/<id>, es. 404 Natale iper) dai server di GitHub risponde 403 anche col browser: si usa kimbino.it/basko (ricetta Kimbino, pagine complete, provato il 20/12/2026). Edizioni Iper e Super diverse nello stesso periodo; offerte quasi tutte 'solo con Prima Card'. Altre anteprime da passare a mano: basko.it/promo, portavolantino.it/basko, confrontavolantini.com/anteprima/anteprima-nuovo-volantino-basko."
+  }
  }
 }

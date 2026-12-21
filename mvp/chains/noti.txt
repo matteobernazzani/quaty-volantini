@@ -1,6 +1,7 @@
 anteprimavolantino.it/151582/volantino-conad-lazio-dal-30-novembre-2026
 arcaplanet.it/volantino-mese
 arcaplanet.it/volantino-mese?flyer-id=15893
+arcaplanet.it/volantino-mese?flyer-id=16152
 assets.leaflets.schwarz/leaflets/pdfs/01a0d36b-7444-7df3-b9e3-e615c0d480e8/fatti-numeri-e-storie-magazine-di-sostenibilita-00.pdf
 assets.leaflets.schwarz/leaflets/pdfs/01a1167f-c6c5-7c68-b036-12f09f99c956/mercatini-e-wellness-lidl-viaggi-00.pdf
 assets.leaflets.schwarz/leaflets/pdfs/01a163cc-7625-795a-9fc6-f99ed0d3d9d6/i-viaggi-del-mese-lidl-viaggi-00.pdf
@@ -34,6 +35,7 @@ conad.it/volantini/web-catalogo-natale-2026
 digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/biancaevolta-ctg-iv
 digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/inserto-cesti-di-natale-2026
 digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/ok-sigma-promo-24
+digitalflyers-ceu.supersigma.com/punti-vendita/sigma-di-milano-maira/promozioni/sigma-promo-25
 doveconviene.it/amp/milano/volantino/unes
 esselunga.it/cdn/volantini/promozioni-9f2un4q2/zona1-ss-vol1/files/assets/common/downloads/volantino_esselunga.pdf
 esselunga.it/cdn/volantini/promozioni-lt2p3za1/zona1-ss-vol1/files/assets/common/downloads/volantino_esselunga.pdf
@@ -78,6 +80,8 @@ journalextra.dm-drogeriemarkt.it/jex_dicembre_2_24-11_ita_
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-albano-laziale-19-12-2026-9638749
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-cesar-vol-18-21-12-2026-9638760
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-roma-19-12-2026-9638646
+kimbino.it/basko/basko-volantino-natale-iper-07-12-2026-9638137
+kimbino.it/basko/basko-volantino-natale-super-07-12-2026-9638135
 kimbino.it/eurospin/eurospin-volantino-04-01-2027-9638750
 kimbino.it/ipercoop/ipercoop-volantino-17-12-2026-9638675
 kimbino.it/ipercoop/ipercoop-volantino-expert-11-12-2026-9638343
@@ -87,6 +91,7 @@ kimbino.it/penny
 kimbino.it/penny/penny-volantino-17-12-2026-9638662
 kimbino.it/penny/penny-volantino-da-giovedi-03-12-2026-6175703
 kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702
+kimbino.it/sigma/sigma-volantino-17-12-2026-9638673
 kimbino.it/unes/unes-volantino-16-12-2026-9638670
 lidl.it/c/volantino-lidl/s10018048
 lidl.it/l/it/volantini/fatti-numeri-e-storie-magazine-di-sostenibilita/ar/0
