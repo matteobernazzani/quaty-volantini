@@ -93,7 +93,7 @@ def noti():
             pass
     try:                                                  # anteprime sul ramo (git fetch origin anteprime:refs/remotes/origin/anteprime)
         radice = str(Path(__file__).resolve().parent.parent)
-        ls = subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/anteprime", "mvp/anteprime"],
+        ls = subprocess.run(["git", "ls-tree", "-r", "--full-tree", "--name-only", "origin/anteprime", "mvp/anteprime"],
                             capture_output=True, text=True, timeout=60, cwd=radice).stdout.split()
         for n in [x for x in ls if x.endswith("/info.json")]:
             k |= chiavi_info(json.loads(subprocess.run(["git", "show", f"origin/anteprime:{n}"], capture_output=True, text=True, timeout=60, cwd=radice).stdout or "{}"))
@@ -1029,12 +1029,13 @@ def cerca_anteprime(nome, src):
     k = src.get("kimbino", slug(nome))
     if not k:
         return sorted(trovati)[:src.get("massimo_anteprime", 3)]
+    gia_date = {x for x, _ in trovati}                       # inizio già trovato su confrontavolantini; più edizioni su Kimbino si tengono tutte
     for l in link_senza_browser({"pagina": f"https://www.kimbino.it/{k}/", "link_volantino": rf"kimbino\.it/{re.escape(k)}/[a-z0-9-]*volantino[a-z0-9-]*-\d{{5,}}/?$"}):
         m = re.search(r"-(\d{2})-(\d{2})-(\d{4})-\d{5,}/?$", l)
         if not m or re.search(src.get("escludi") or r"viaggi", l, re.I) or re.search(r"viaggi|-wow-", l):   # wow = soli buoni sconto
             continue
         da = f"{m[3]}-{m[2]}-{m[1]}"
-        if buono(da) and da not in {x for x, _ in trovati}:       # stesso inizio già trovato su confrontavolantini: uno solo
+        if buono(da) and da not in gia_date:
             trovati.append((da, l))
     print(f"  kimbino.it/{k}: {len(trovati)} volantini successivi a quello caricato ({inizio or 'nessuno'})")
     return sorted(trovati)[:src.get("massimo_anteprime", 3)]

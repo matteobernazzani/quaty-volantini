@@ -216,8 +216,7 @@
   "ignora_pdf": true,
   "modes": {
    "website": {}
-  },
-  "escludi": "volantino-(ok|superstore)-"
+  }
  },
  "Iper": {
   "metodo": "browser",

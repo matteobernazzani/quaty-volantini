@@ -35,6 +35,7 @@ conad.it/volantini/web-catalogo-natale-2026
 digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/biancaevolta-ctg-iv
 digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/inserto-cesti-di-natale-2026
 digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-porta-romana/promozioni/ok-sigma-promo-24
+digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-viale-bligny/promozioni/ok-sigma-promo-25/pdf
 digitalflyers-ceu.supersigma.com/punti-vendita/sigma-di-milano-maira/promozioni/sigma-promo-25
 doveconviene.it/amp/milano/volantino/unes
 esselunga.it/cdn/volantini/promozioni-9f2un4q2/zona1-ss-vol1/files/assets/common/downloads/volantino_esselunga.pdf
@@ -92,6 +93,8 @@ kimbino.it/penny/penny-volantino-17-12-2026-9638662
 kimbino.it/penny/penny-volantino-da-giovedi-03-12-2026-6175703
 kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702
 kimbino.it/sigma/sigma-volantino-17-12-2026-9638673
+kimbino.it/sigma/sigma-volantino-ok-17-12-2026-9638672
+kimbino.it/sigma/sigma-volantino-superstore-17-12-2026-9638671
 kimbino.it/unes/unes-volantino-16-12-2026-9638670
 lidl.it/c/volantino-lidl/s10018048
 lidl.it/l/it/volantini/fatti-numeri-e-storie-magazine-di-sostenibilita/ar/0
