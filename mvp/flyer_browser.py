@@ -73,6 +73,12 @@ def chiave_link(u):
     return (s.netloc.lower().removeprefix("www.") + path + ids).lower()
 
 
+def now_utc():
+    """data e ora esatta dello scaricamento, per l'archivio delle prove (flyer_archive.py)"""
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def noti():
     """link dei volantini già scaricati (ramo anteprime: info.json) o già caricati (data/*.json: source)"""
     k = set()
@@ -207,7 +213,7 @@ def da_volantinopiu(url, page, catena, conosciuti=None):
     cart = cartella(catena)
     (cart / "volantino.pdf").write_bytes(b)
     n, car = salva_pdf(b, cart)
-    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "pdf": pdf_url, "pages": n,
+    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": pdf_url, "pages": n,
             "text_chars": car, "recipe": "volantinopiu",
             "from": f"{d[3]}-{d[2]}-{d[1]}" if d else None, "to": f"{d[6]}-{d[5]}-{d[4]}" if d else None}
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
@@ -433,7 +439,7 @@ def scarica(url, catena, massimo, luogo="", ignora_pdf=False):
             sch += 1
     if car_pdf is None:
         (cart / "testo.txt").write_text("\n\n----\n\n".join(testi)[:400_000] + "\n")
-    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "pdf": pdf.get("url"),
+    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": pdf.get("url"),
             "pages": len(salvate), "screenshots": sch, "images": salvate if not pdf else [], "luogo": luogo or None}
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
     print(f"{url}\n  → {cart}: PDF {'sì' if pdf else 'no'}, {len(salvate)} pagine, {sch} schermate, {sum(len(t) for t in testi)} caratteri di testo")
@@ -454,7 +460,7 @@ def da_pdf(percorso, catena):
     catena = catena or slug(Path(percorso).stem.split("_")[0])   # nome file: <catena>_<data>_<codice>.pdf
     cart = cartella(catena)
     n, car = salva_pdf(b, cart)
-    info = {"pdf_supabase": f"flyers/{percorso}", "chain": catena, "downloaded": date.today().isoformat(), "pages": n,
+    info = {"pdf_supabase": f"flyers/{percorso}", "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pages": n,
             "byte_pdf": len(b), "text_chars": car}
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
     print(f"PDF {percorso} ({len(b) // 1024} KB) → {cart}: {n} pagine, {car} caratteri di testo")
@@ -465,7 +471,7 @@ def da_pdf_link(url, b, catena):
     cart = cartella(catena or "volantino")
     (cart / "volantino.pdf").write_bytes(b)
     n, car = salva_pdf(b, cart)
-    info = {"url": url, "chain": catena, "downloaded": date.today().isoformat(), "pdf": url, "pages": n, "text_chars": car,
+    info = {"url": url, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": url, "pages": n, "text_chars": car,
             "sha1": hashlib.sha1(b).hexdigest(), "recipe": "pdf"}
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
     print(f"{url}\n  → {cart}: PDF {len(b) // 1024} KB, {n} pagine, {car} caratteri")
@@ -542,7 +548,7 @@ def da_kimbino(url, catena, conosciuti=None):
     mancanti = sorted(n + 1 for n in attese - set(trovate))
     (cart / "testo.txt").write_text(testo[:100_000] + "\n")
     d = re.search(r"(\d{2})/(\d{2})/(\d{4}) - (\d{2})/(\d{2})/(\d{4})", testo.split("Potrebbero interessarvi")[0])
-    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "pdf": None, "pages": len(trovate),
+    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": None, "pages": len(trovate),
             "missing": mancanti, "images": [trovate[n][0] for n in sorted(trovate)], "recipe": "kimbino",
             "from": f"{d[3]}-{d[2]}-{d[1]}" if d else None, "to": f"{d[6]}-{d[5]}-{d[4]}" if d else None}
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
@@ -680,7 +686,7 @@ def da_confrontavolantini(url, catena, conosciuti=None, citta=""):
         n = lambda x: FM.MONTHS.index(x) + 1
         da, a = f"{d[3]}-{n(d[2]):02d}-{int(d[1]):02d}", f"{d[6]}-{n(d[5]):02d}-{int(d[4]):02d}"
     zona = (re.search(r"Validit[àa] territoriale:\s*([^\n]+)", testo) or [None, ""])[1].strip()
-    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "pdf": None, "pages": len(immagini),
+    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": None, "pages": len(immagini),
             "pages_total": totale or None, "missing": mancanti, "images": [immagini[n][0] for n in sorted(immagini)],
             "recipe": "confrontavolantini", "city": citta, "territory": zona, "from": da, "to": a}
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
