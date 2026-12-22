@@ -15,9 +15,6 @@ Ricette per sito (scelte dal link finale, dopo i reindirizzamenti, anche da shar
   - volantinopiu.com (Ipercoop): il PDF del volantino è scritto nella pagina → scaricato direttamente, niente browser;
   - kimbino.it (Penny): immagini delle pagine, scorrendo verso il basso; pubblicità di altre catene esclusa;
   - scontrinofelice.it (anteprime del cartaceo, es. Esselunga): script previews.py;
-  - confrontavolantini.com/anteprima (anteprime, es. Eurospin, Crai, Despar): pagine sfogliate nel visualizzatore del sito
-    (immagini …/api/uploads/pages/flyer<id>_pNNN-<hash>.webp) + elenco delle offerte scritto nella pagina; se il sito chiede
-    una città si scrive sempre Milano (CITTA_DEFAULT, o --luogo);
   - siti che chiedono il luogo (Lidl): --luogo, o il luogo della catena in chains/flyer-sources.json, scritto nel campo
     di ricerca del punto vendita, poi primo risultato; il PDF viene preso anche dalle risposte JSON del visualizzatore (pdfUrl);
   - tutti gli altri: browser come sopra.
@@ -52,8 +49,13 @@ LUOGO_OK = ["button:has-text('Seleziona questo')", "button:has-text('Scegli')", 
             "button:has-text('Vai al volantino')", "button:has-text('Imposta')", "a:has-text('Sfoglia')"]
 
 
-CITTA_DEFAULT = "Milano"   # città da scrivere quando un sito la chiede (obbligatoria su confrontavolantini.com)
-CV = "https://confrontavolantini.com/anteprima/anteprima-nuovo-volantino-{}"
+# siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisione di Matteo del 22/12/2026)
+BLOCKED_SITES = ("confrontavolantini.com",)
+
+
+def blocked(u):
+    h = urllib.parse.urlsplit(u if "://" in u else "https://" + u).netloc.lower().split(":")[0]
+    return any(h == x or h.endswith("." + x) for x in BLOCKED_SITES)
 
 INIZIO = time.time()
 SFOGLIO_MAX = 300    # secondi al massimo per sfogliare un volantino nel browser
@@ -130,7 +132,7 @@ def chiave_volantino(l, f):
             return "sha1:" + hashlib.sha1(b).hexdigest()
         except Exception:
             return chiave_link(l)
-    if re.search(r"scontrinofelice|confrontavolantini\.com/anteprima/", l):
+    if re.search(r"scontrinofelice", l):
         try:
             _, page = http(l)
             return chiave_titolo(html_unescape((re.search(r"<title>(.*?)</title>", page, re.S | re.I) or [None, ""])[1]).strip())
@@ -164,6 +166,8 @@ def fonte_per(url="", catena=""):
 
 
 def http(url, binary=False):
+    if blocked(url):
+        raise RuntimeError("sito escluso: i suoi Termini vietano la copia automatica")
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "it-IT,it;q=0.9"})
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -556,146 +560,10 @@ def da_kimbino(url, catena, conosciuti=None):
     return info
 
 
-def scrivi_citta(pg, citta):
-    """se la pagina chiede la città (es. confrontavolantini.com: "Città (obbligatoria)"), scrive sempre `citta` (Milano)
-    e sceglie il primo suggerimento; solo campi con "città" nel segnaposto o nell'etichetta, mai la ricerca prodotti"""
-    for s in ["input[placeholder*='città' i]", "input[placeholder*='citta' i]", "input[aria-label*='città' i]", "input[name*='city' i]",
-              "input[name*='citta' i]", "input[placeholder*='city' i]"]:
-        try:
-            el = pg.locator(s).first
-            if not el.is_visible(timeout=400):
-                continue
-            if (el.input_value(timeout=1000) or "").strip().lower() == citta.lower():
-                return True
-            el.click(timeout=2000); el.fill(citta, timeout=3000); time.sleep(2)
-            scelto = False
-            for o in LUOGO_SCELTA + ["li:has-text('%s')" % citta]:
-                try:
-                    x = pg.locator(o).first
-                    if x.is_visible(timeout=400):
-                        x.click(timeout=2000); scelto = True; break
-                except Exception:
-                    pass
-            if not scelto:
-                el.press("Enter")
-            time.sleep(1.5)
-            print(f"  città «{citta}» scritta nel campo richiesto dal sito")
-            return True
-        except Exception:
-            pass
-    return False
-
-
-def da_confrontavolantini(url, catena, conosciuti=None, citta=""):
-    """confrontavolantini.com/anteprima/anteprima-nuovo-volantino-<catena>: le pagine sono immagini
-    …/api/uploads/pages/flyer<id>_pNNN-<hash>.webp; nella pagina ci sono solo le prime, le altre si caricano sfogliando il
-    visualizzatore ("Sfoglia il volantino" → "Pagina successiva", "Pagina 1 / N"). Il volantino è quello della copertina (og:image);
-    le miniature degli altri volantini della catena nella stessa pagina si scartano. Il testo della pagina ha l'elenco delle offerte
-    (nome, formato, prezzo, pagina): utile per controllare i prezzi letti dalle immagini. Città richiesta → Milano."""
-    from PIL import Image
-    from playwright.sync_api import sync_playwright
-    citta = citta or CITTA_DEFAULT
-    url = url.split("?")[0].split("#")[0]
-    rx = re.compile(r"/api/uploads/pages/flyer(\d+)_p(\d{3})-[0-9a-f]+\.(?:webp|jpe?g|png)")
-    tutte = {}                                            # {id: {pagina: indirizzo diretto}}
-
-    def raccogli(testo):
-        for m in re.finditer(r"https?(?::|%3A)(?://|%2F%2F)[^\s\"'<>()]+?\.(?:webp|jpe?g|png)", testo):
-            u = urllib.parse.unquote(m.group(0))
-            k = rx.search(u)
-            if k:
-                tutte.setdefault(k.group(1), {})[int(k.group(2))] = "https://confrontavolantini.com" + k.group(0)
-
-    def on_resp(r):
-        if rx.search(urllib.parse.unquote(r.url)):
-            raccogli(r.url)
-
-    with sync_playwright() as p:
-        br = p.chromium.launch()
-        ctx = br.new_context(viewport={"width": 1400, "height": 1400}, locale="it-IT", user_agent=UA)
-        ctx.on("response", on_resp)
-        pg = ctx.new_page()
-        r = pg.goto(url, wait_until="domcontentloaded", timeout=90_000)
-        if r and r.status >= 400:
-            br.close(); raise RuntimeError(f"pagina non trovata ({r.status}): per questa catena non c'è un'anteprima")
-        time.sleep(3)
-        for s in COOKIE:
-            try:
-                el = pg.locator(s).first
-                if el.is_visible(timeout=300):
-                    el.click(timeout=2000); break
-            except Exception:
-                pass
-        scrivi_citta(pg, citta)
-        titolo, html = pg.title(), html_unescape(pg.content())
-        og = re.search(r'property="og:image"[^>]+content="([^"]+)"', html) or re.search(r'content="([^"]+)"[^>]+property="og:image"', html)
-        raccogli(html)
-        ident = (rx.search(og.group(1)) or [None, None])[1] if og else None
-        ident = ident or (max(tutte, key=lambda i: len(tutte[i])) if tutte else None)
-        if not ident:
-            br.close(); return None
-        if conosciuti and chiave_titolo(titolo) in conosciuti:
-            br.close(); print(f"{url}: «{titolo}» già scaricato, salto"); return {"gia": True}
-        totale = 0
-        try:                                              # apre il visualizzatore e lo sfoglia fino all'ultima pagina
-            pg.locator("button[aria-label*='Sfoglia il volantino' i], button:has-text('Sfoglia')").first.click(timeout=8000)
-            time.sleep(2.5)
-            scrivi_citta(pg, citta)
-            for _ in range(120):
-                raccogli(html_unescape(pg.content()))
-                m = re.search(r"Pagina\s+(\d+)\s*/\s*(\d+)", pg.inner_text("body"))
-                if m:
-                    totale = int(m.group(2))
-                    if int(m.group(1)) >= totale:
-                        break
-                avanti = pg.locator("button[aria-label*='Pagina successiva' i]").first
-                if not avanti.is_visible(timeout=1500) or avanti.is_disabled(timeout=500):
-                    break
-                avanti.click(timeout=3000); time.sleep(1.2)
-        except Exception as e:
-            print("  visualizzatore non sfogliato:", str(e).splitlines()[0])
-        raccogli(html_unescape(pg.content()))
-        try:
-            pg.locator("button[aria-label*='Chiudi' i]").first.click(timeout=2000)
-        except Exception:
-            pass
-        testo = pg.inner_text("body")
-        pagine = tutte.get(ident, {})
-        immagini = {}
-        for n, u in sorted(pagine.items()):              # immagine originale, non quella ridimensionata da _next/image
-            try:
-                r = ctx.request.get(u, timeout=60_000)
-                if r.ok:
-                    immagini[n] = (u, r.body())
-            except Exception as e:
-                print(f"  pagina {n} non scaricata: {e}")
-        br.close()
-    if not immagini:
-        return None
-    catena = catena or slug(re.sub(r"^anteprima-nuovo-volantino-", "", url.rstrip("/").split("/")[-1]))
-    cart = cartella(catena)
-    for n, (u, b) in sorted(immagini.items()):
-        Image.open(io.BytesIO(b)).convert("RGB").save(cart / f"p{n:02d}.jpg", quality=90)
-    (cart / "testo.txt").write_text(testo[:100_000] + "\n")
-    mancanti = sorted(set(range(1, totale + 1)) - set(immagini)) if totale else []
-    # date: "Eurospin | Dal 4 gennaio 2027 al 10 gennaio 2027"; altrimenti dal titolo
-    mesi = "|".join(FM.MONTHS)
-    d = re.search(rf"[Dd]al\s+(\d{{1,2}})\s+({mesi})\s+(\d{{4}})\s+al\s+(\d{{1,2}})\s+({mesi})\s+(\d{{4}})", testo.lower())
-    da = a = None
-    if d:
-        n = lambda x: FM.MONTHS.index(x) + 1
-        da, a = f"{d[3]}-{n(d[2]):02d}-{int(d[1]):02d}", f"{d[6]}-{n(d[5]):02d}-{int(d[4]):02d}"
-    zona = (re.search(r"Validit[àa] territoriale:\s*([^\n]+)", testo) or [None, ""])[1].strip()
-    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": None, "pages": len(immagini),
-            "pages_total": totale or None, "missing": mancanti, "images": [immagini[n][0] for n in sorted(immagini)],
-            "recipe": "confrontavolantini", "city": citta, "territory": zona, "from": da, "to": a}
-    (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
-    print(f"{url}\n  → {cart}: confrontavolantini, {len(immagini)} pagine su {totale or '?'}, mancanti {mancanti} · {titolo} · {da} → {a} · {zona}")
-    return info
-
-
 def un_link(u, catena, massimo, luogo, conosciuti=None):
     """sceglie la ricetta dal link finale (dopo i reindirizzamenti, es. share.google)"""
+    if blocked(u):
+        raise RuntimeError("sito escluso: i suoi Termini vietano la copia automatica")
     try:
         finale, raw = http(u, binary=True)
         page = raw.decode("utf-8", "replace") if raw[:5] != b"%PDF-" else ""
@@ -703,6 +571,8 @@ def un_link(u, catena, massimo, luogo, conosciuti=None):
         print(f"{u}: pagina non letta senza browser ({e}), uso il browser"); finale, raw, page = u, b"", ""
     if finale != u:
         print(f"{u} → {finale}")
+    if blocked(finale):
+        raise RuntimeError("sito escluso: i suoi Termini vietano la copia automatica")
     dom = urllib.parse.urlsplit(finale).netloc.lower()
     nome, f = fonte_per(finale, catena)
     catena = catena or (slug(nome) if nome else "")
@@ -716,10 +586,6 @@ def un_link(u, catena, massimo, luogo, conosciuti=None):
             return r
     if "kimbino" in dom:
         r = da_kimbino(finale, catena, conosciuti)
-        if r:
-            return r
-    if "confrontavolantini" in dom and "/anteprima/" in finale:
-        r = da_confrontavolantini(finale, catena, conosciuti, luogo)
         if r:
             return r
     if "scontrinofelice" in dom:
@@ -746,7 +612,7 @@ def scarica_link(u, catena, massimo, luogo, conosciuti=None, mode=""):
     Una pagina d'errore del sito (nessuna pagina e una sola schermata) non è un volantino: la cartella si toglie, altrimenti
     quel link risulterebbe "già noto" e non verrebbe più scaricato."""
     nome = fonte_per(u, catena)[0] or catena
-    mode = mode or ("preview" if re.search(r"scontrinofelice|confrontavolantini", u) else "official")
+    mode = mode or ("preview" if "scontrinofelice" in u else "official")
     prima = {p.name for p in ROOT.glob("*")} if ROOT.exists() else set()
     try:
         r = un_link(u, catena, massimo, luogo, conosciuti)
@@ -974,41 +840,10 @@ def volantini_di_linea(nome):
     return inizio, fine
 
 
-def anteprima_confrontavolantini(nome, src):
-    """(inizio, link) dell'anteprima della catena su confrontavolantini.com, letta senza browser; None se non c'è o se vale solo
-    per un'altra regione (es. Spazio Conad Lazio). Il link è fisso per catena (anteprima-nuovo-volantino-<slug>): conta il titolo."""
-    k = src.get("confrontavolantini", slug(nome))
-    if not k:
-        return None
-    l = CV.format(k)
-    try:
-        _, page = http(l)
-    except Exception as e:
-        print(f"  confrontavolantini.com: nessuna anteprima per {nome} ({str(e)[:80]})"); return None
-    testo = html_unescape(re.sub(r"<[^>]+>", " ", page))
-    t = html_unescape((re.search(r"<title>(.*?)</title>", page, re.S | re.I) or [None, ""])[1]).strip()
-    mesi = "|".join(FM.MONTHS)
-    m = re.search(rf"dal\s+(\d{{1,2}})\s+({mesi})\s+(\d{{4}})\s+al\s+\d{{1,2}}\s+(?:{mesi})\s+\d{{4}}", testo.lower())
-    if m:
-        da = f"{m[3]}-{FM.MONTHS.index(m[2]) + 1:02d}-{int(m[1]):02d}"
-    else:
-        d = FM.preview_dates(t)
-        if not d:
-            print(f"  confrontavolantini.com: date non trovate in «{t}»"); return None
-        anno = date.today().year + (1 if d[1] < date.today().month - 6 else 0)
-        da = f"{anno}-{d[1]:02d}-{d[0]:02d}"
-    zona = (re.search(r"Validit[àa] territoriale:\s*([A-Za-zÀ-ú' -]+)", testo) or [None, ""])[1].strip()
-    if zona and not re.match(r"(?i)italia|lombardia|nord", zona):
-        print(f"  confrontavolantini.com: «{t}» vale solo per {zona}, salto"); return None
-    print(f"  confrontavolantini.com: {t} (dal {da}, {zona or 'zona non indicata'})")
-    return da, l
-
-
 def cerca_anteprime(nome, src):
     """Regola di Matteo del 19/12/2026: prima i siti di anteprima, poi il sito ufficiale, altrimenti stop.
     Restituisce [(inizio, link)] dei soli volantini che iniziano dopo quello già caricato: scontrinofelice.it (se configurato per la
-    catena), poi confrontavolantini.com/anteprima e kimbino.it/<catena>/ ("confrontavolantini" e "kimbino" in flyer-sources.json se il nome
-    è diverso; false = non usarli)."""
+    catena), poi kimbino.it/<catena>/ ("kimbino" in flyer-sources.json se il nome è diverso; false = non usarlo)."""
     inizio, fine = volantini_di_linea(nome)
     oggi = date.today().isoformat()
     # deve proseguire la copertura: un volantino iniziato a metà di quella già caricata è un tematico (es. Ipercoop Expert), non il successivo
@@ -1029,19 +864,15 @@ def cerca_anteprime(nome, src):
     except Exception as e:
         print("  scontrinofelice non letto:", e)
     trovati = []
-    cv = anteprima_confrontavolantini(nome, src)          # confrontavolantini.com/anteprima (dal 20/12/2026)
-    if cv and buono(cv[0]):
-        trovati.append(cv)
     k = src.get("kimbino", slug(nome))
     if not k:
         return sorted(trovati)[:src.get("massimo_anteprime", 3)]
-    gia_date = {x for x, _ in trovati}                       # inizio già trovato su confrontavolantini; più edizioni su Kimbino si tengono tutte
     for l in link_senza_browser({"pagina": f"https://www.kimbino.it/{k}/", "link_volantino": rf"kimbino\.it/{re.escape(k)}/[a-z0-9-]*volantino[a-z0-9-]*-\d{{5,}}/?$"}):
         m = re.search(r"-(\d{2})-(\d{2})-(\d{4})-\d{5,}/?$", l)
         if not m or re.search(src.get("escludi") or r"viaggi", l, re.I) or re.search(r"viaggi|-wow-", l):   # wow = soli buoni sconto
             continue
         da = f"{m[3]}-{m[2]}-{m[1]}"
-        if buono(da) and da not in gia_date:
+        if buono(da):
             trovati.append((da, l))
     print(f"  kimbino.it/{k}: {len(trovati)} volantini successivi a quello caricato ({inizio or 'nessuno'})")
     return sorted(trovati)[:src.get("massimo_anteprime", 3)]
