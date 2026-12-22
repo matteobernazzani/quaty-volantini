@@ -103,6 +103,7 @@ kimbino.it/ipercoop/ipercoop-volantino-expert-11-12-2026-9638343
 kimbino.it/ipercoop/ipercoop-volantino-wow-17-12-2026-9638695
 kimbino.it/pam/pam-volantino-17-12-2026-9638710
 kimbino.it/penny
+kimbino.it/penny/penny-volantino-02-11-2026-9638702
 kimbino.it/penny/penny-volantino-17-12-2026-9638662
 kimbino.it/penny/penny-volantino-da-giovedi-03-12-2026-6175703
 kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702
@@ -110,6 +111,8 @@ kimbino.it/sigma/sigma-volantino-17-12-2026-9638673
 kimbino.it/sigma/sigma-volantino-ok-17-12-2026-9638672
 kimbino.it/sigma/sigma-volantino-superstore-17-12-2026-9638671
 kimbino.it/tigros/tigros-volantino-10-12-2026-9638172
+kimbino.it/tigros/tigros-volantino-natale-da-venerdi-27-11-2026-6175650
+kimbino.it/tigros/tigros-volantino-regali-25-11-2026-9638529
 kimbino.it/unes/unes-volantino-16-12-2026-9638670
 lidl.it/c/volantino-lidl/s10018048
 lidl.it/l/it/volantini/fatti-numeri-e-storie-magazine-di-sostenibilita/ar/0
@@ -179,6 +182,7 @@ sha1:ca26d175e34387aaec389fd323d4ce09f6287ec6
 sha1:d213f6dfea494e1616b033da88246439d41cc9d5
 sha1:ef18f7bbeb8eb43df60abc35f33d786eb17758f6
 share.google/fxdrl8i1h7fayypb8
+spesaonline.unes.it/medias/12-pag-p26-26ridotto.pdf
 spesaonline.unes.it/medias/p25-26-ridotto.pdf
 supersigma.com/wp-content/uploads/2026/11/volantinoweb-ap25.pdf
 tigros.it/volantini/232
