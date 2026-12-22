@@ -50,7 +50,7 @@ LUOGO_OK = ["button:has-text('Seleziona questo')", "button:has-text('Scegli')", 
 
 
 # siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisione di Matteo del 22/12/2026)
-BLOCKED_SITES = ("confrontavolantini.com", "centrovolantini.it")
+BLOCKED_SITES = ("confrontavolantini.com", "centrovolantini.it", "doveconviene.it", "shopfully.cloud")   # ShopFully: Termini 2.1, solo uso personale e non commerciale
 
 
 def blocked(u):
@@ -612,19 +612,6 @@ def un_link(u, catena, massimo, luogo, conosciuti=None):
         r = da_immagini(u, catena, f)
         if r:
             return r
-    if f.get("interattivo"):                               # Caddy's: volantino fatto di prodotti in testo
-        r = da_interattivo(u, catena)
-        if r:
-            return r
-    if f.get("solo_pdf"):                                  # NaturaSì: dalla pagina del volantino al suo PDF
-        pdf = pdf_di_pagina(f, u) or pdf_di_pagina(f, finale)
-        if pdf:
-            print(f"{u} → {pdf}")
-            _, raw = http(pdf, binary=True)
-            if raw[:5] == b"%PDF-":
-                if conosciuti and "sha1:" + hashlib.sha1(raw).hexdigest() in conosciuti:
-                    print(f"{pdf}: PDF già scaricato, salto"); return {"gia": True}
-                return da_pdf_link(pdf, raw, catena)
     if f.get("pagina_pdf") and "/promozioni/" in finale and not finale.split("?")[0].rstrip("/").endswith(f["pagina_pdf"]):   # es. Famila: …/pdf mostra il PDF
         finale = finale.split("?")[0].split("#")[0].rstrip("/") + f["pagina_pdf"]
     if f.get("parametro_pdf") and f["parametro_pdf"] not in finale:          # es. Eurospin: showPdf=true fa scaricare il PDF
@@ -697,34 +684,6 @@ def link_senza_browser(f):
     return sorted({urllib.parse.urljoin(base, h).replace(" ", "%20") for h in hs if re.search(f["link_volantino"], urllib.parse.urljoin(base, h))})
 
 
-def pdf_dalle_schede(pg, f):
-    """siti che danno il PDF solo dentro la scheda di ogni volantino, aperta con un clic dall'elenco (NaturaSì: il link diretto della
-    scheda risponde "pagina non trovata"). "clicca_pdf" = selettore delle schede; restituisce {link della scheda: link del PDF}"""
-    out = {}
-    pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000)
-    try:
-        pg.wait_for_selector(f["clicca_pdf"], state="attached", timeout=60_000)
-    except Exception:                                      # schermata e testo della pagina, per capire che cosa ha risposto il sito
-        cart = ROOT / f"trova-{date.today().isoformat()}"; cart.mkdir(parents=True, exist_ok=True)
-        pg.screenshot(path=str(cart / "schede-pdf.jpg"), type="jpeg", quality=55)
-        print("  schede non trovate; testo della pagina:", pg.inner_text("body")[:600].replace("\n", " | ")); raise
-    for k in range(min(pg.locator(f["clicca_pdf"]).count(), 12)):
-        try:
-            if k:
-                pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000); pg.wait_for_selector(f["clicca_pdf"], state="attached", timeout=60_000)
-            el = pg.locator(f["clicca_pdf"]).nth(k)
-            scheda = urllib.parse.urljoin(pg.url, el.get_attribute("href") or "")
-            el.evaluate("e => e.click()")                  # clic dal codice: il riquadro dei cookie può coprire la scheda
-            pg.wait_for_selector("a[href*='.pdf']", state="attached", timeout=40_000)
-            pdf = [h for h in pg.eval_on_selector_all("a[href*='.pdf']", "els => els.map(e => e.href)") if re.search(f["link_volantino"], h)]
-            if pdf:
-                out[scheda] = pdf[0].replace(" ", "%20")
-            print(f"  scheda {scheda}: {pdf[:1]}")
-        except Exception as e:
-            print(f"  scheda {k + 1} non aperta: {str(e).splitlines()[0]}")
-    return out
-
-
 def da_immagini(url, catena, f):
     """sfogliabili che pubblicano ogni pagina come file (FlipHTML5, es. Tigotà: files/page/<N>.jpg, elencate in javascript/config.js).
     "immagini_pagine" = {"pagina": dove sono elencate, "regex": …, "url": "…{0}"}"""
@@ -751,76 +710,6 @@ def da_immagini(url, catena, f):
     (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
     print(f"{url}\n  → {cart}: {len(prese)} pagine su {len(us)} (immagini)")
     return info
-
-
-def da_interattivo(url, catena):
-    """volantini interattivi (visualizzatore ShopFully di Caddy's): i prodotti sono testo, non pagine. Si apre il riquadro interno, si scorre e
-    si salvano le schermate (p01.jpg…) e articoli.json con il testo di ogni prodotto e la schermata in cui si trova. None se non è interattivo."""
-    from playwright.sync_api import sync_playwright
-    from PIL import Image
-    with sync_playwright() as p:
-        br = p.chromium.launch(); ctx = br.new_context(locale="it-IT", user_agent=UA, viewport={"width": 1100, "height": 1500})
-        pg = ctx.new_page(); pg.goto(url, wait_until="domcontentloaded", timeout=90_000); time.sleep(12)
-        titolo = pg.title(); testo = pg.inner_text("body")[:300]
-        conta = [(fr.locator("article").count(), fr.url) for fr in pg.frames]
-        print("  riquadri:", conta)
-        n, interno = max(conta)
-        if n < 10:
-            br.close(); return None
-        pg.goto(interno, wait_until="domcontentloaded", timeout=90_000); time.sleep(8)
-        for s in COOKIE + ["button:has-text('GOT IT')", "button:has-text('HO CAPITO')", "button:has-text('OK')"]:
-            try:
-                el = pg.locator(s).first
-                if el.is_visible(timeout=300):
-                    el.click(timeout=2000); time.sleep(1)
-            except Exception:
-                pass
-        shots, articoli, visti, passo, fermo = [], [], set(), 1300, 0
-        for k in range(90):
-            time.sleep(1.2)
-            try:
-                pg.wait_for_load_state("networkidle", timeout=4000)
-            except Exception:
-                pass
-            for a in pg.evaluate("""() => [...document.querySelectorAll('article')].map((e, i) => { const r = e.getBoundingClientRect(), l = e.querySelector('[aria-label],[title],img[alt]');
-                return {i, y: r.top, h: r.height, x: r.left, w: r.width, testo: e.innerText.trim(), etichetta: l ? (l.getAttribute('aria-label') || l.getAttribute('title') || l.getAttribute('alt')) : ''} })
-                .filter(a => a.h > 0 && a.y < 1450 && a.y + a.h > 100)"""):
-                if (a["testo"] or a["etichetta"]) and (a["i"], a["testo"]) not in visti:
-                    visti.add((a["i"], a["testo"])); articoli.append({**a, "pagina": k + 1})
-            shots.append(pg.screenshot())
-            prima = pg.evaluate("[scrollY, ...[...document.querySelectorAll('*')].map(e => e.scrollTop)].reduce((a, b) => a + b, 0)")
-            pg.mouse.move(550, 800); pg.mouse.wheel(0, passo); time.sleep(0.8)
-            dopo = pg.evaluate("[scrollY, ...[...document.querySelectorAll('*')].map(e => e.scrollTop)].reduce((a, b) => a + b, 0)")
-            fermo = fermo + 1 if dopo == prima else 0
-            if fermo >= 2:
-                break
-        intero = pg.inner_text("body")
-        esempio = pg.evaluate("[...document.querySelectorAll('article')].slice(1, 4).map(e => e.outerHTML.slice(0, 6000))")
-        br.close()
-    cart = cartella(catena)
-    for i, b in enumerate(shots, 1):
-        Image.open(io.BytesIO(b)).convert("RGB").save(cart / f"p{i:02d}.jpg", quality=85, optimize=True)
-    (cart / "articoli.json").write_text(json.dumps(articoli, ensure_ascii=False, indent=0) + "\n")
-    (cart / "testo.txt").write_text("\n----\n".join(a["testo"] or a["etichetta"] for a in articoli) + "\n\n====\n" + intero[:100_000] + "\n")
-    (cart / "esempio.html").write_text("\n\n".join(esempio))
-    info = {"url": url, "title": titolo, "header": testo, "inner_url": interno, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(),
-            "pdf": None, "pages": len(shots), "articles": len(articoli), "recipe": "interattivo"}
-    (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
-    print(f"{url}\n  → {cart}: interattivo, {len(shots)} schermate, {len(articoli)} prodotti")
-    return info
-
-
-def pdf_di_pagina(f, link):
-    """link di una pagina del volantino (non del PDF) → link del PDF, per le catene che lo indicano in chains/flyer-sources.json; None se non c'è"""
-    if not f.get("solo_pdf") or re.search(f["link_volantino"], link):
-        return None
-    if f.get("clicca_pdf"):
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            br = p.chromium.launch(); pg = br.new_context(locale="it-IT", user_agent=UA, viewport={"width": 1400, "height": 1800}).new_page()
-            schede = pdf_dalle_schede(pg, f); br.close()
-        return next((v for k, v in schede.items() if chiave_link(k) == chiave_link(link)), None)
-    return next(iter(link_senza_browser(f)), None)
 
 
 def link_con_browser(f, nome=""):
@@ -896,12 +785,6 @@ def link_con_browser(f, nome=""):
         br = p.chromium.launch(); ctx = br.new_context(locale="it-IT", user_agent=UA, viewport={"width": 1400, "height": 1800})
         ctx.on("response", on_resp)
         pg = ctx.new_page()
-        if f.get("clicca_pdf"):
-            links = sorted(set(pdf_dalle_schede(pg, f).values()))
-            if not links:
-                foto(pg, "pagina")
-            br.close()
-            return links
         for _ in range(f.get("visite", 1)):               # Despar: la prima visita porta alla homepage e ricorda il negozio
             pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000); time.sleep(3)
         for s in COOKIE:

@@ -401,21 +401,12 @@
   "modes": {}
  },
  "NaturaSì": {
-  "metodo": "browser",
+  "metodo": "pdf",
   "domini": [
    "naturasi.it"
   ],
-  "pagina": "https://www.naturasi.it/offerte",
-  "link_volantino": "naturasi\\.it/photo/leaflets/.+\\.pdf$",
-  "clicca_pdf": "main a[href*='/offerte/']",
-  "solo_pdf": true,
-  "solo_browser": true,
   "kimbino": false,
-  "massimo": 6,
-  "luogo": "volantini nazionali",
-  "modes": {
-   "website": {}
-  }
+  "modes": {}
  },
  "Tigotà": {
   "metodo": "browser",
@@ -457,19 +448,26 @@
   }
  },
  "Caddy's": {
+  "metodo": "pdf",
+  "domini": [
+   "caddys.it"
+  ],
+  "kimbino": false,
+  "modes": {}
+ },
+ "DPiù": {
   "metodo": "browser",
   "domini": [
-   "caddys.it",
-   "shopfully.com",
-   "shopfully.cloud"
+   "dpiu.maxidi.it"
   ],
-  "pagina": "https://www.caddys.it/nuovo-volantino.html",
-  "link_volantino": "/flyer/\\d+",
-  "solo_browser": true,
-  "interattivo": true,
+  "pagina": "https://dpiu.maxidi.it/punti-vendita/d-castelfranco-emilia/promozioni",
+  "link_volantino": "dpiu\\.maxidi\\.it/punti-vendita/d-castelfranco-emilia/promozioni/[a-z0-9-]+/?$",
+  "link_promozione": "https://dpiu.maxidi.it/punti-vendita/d-castelfranco-emilia/promozioni/{alias}",
+  "pagina_pdf": "/pdf",
+  "escludi": "maxiclick|sponsor",
   "kimbino": false,
   "massimo": 4,
-  "luogo": "posizione predefinita del sito (Roma)",
+  "luogo": "Dpiù Castelfranco Emilia (MO), via del Maniscalco 30",
   "modes": {
    "website": {}
   }
