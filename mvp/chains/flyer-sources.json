@@ -329,5 +329,52 @@
   "modes": {
    "website": {}
   }
+ },
+ "Despar": {
+  "metodo": "browser",
+  "domini": [
+   "despar.it"
+  ],
+  "pagina": "https://www.despar.it/it/volantino-digitale/7/",
+  "link_volantino": "volantino\\.despar\\.it/leaflet-despar/[a-z0-9-]+/?$",
+  "link_testo": "https://volantino\\.despar\\.it/leaflet-despar/[a-z0-9-]+/",
+  "visite": 2,
+  "solo_browser": true,
+  "kimbino": false,
+  "massimo": 4,
+  "luogo": "Bressanone, via Bastioni Minori 4 (negozio 7)",
+  "modes": {
+   "website": {}
+  }
+ },
+ "Famila": {
+  "metodo": "browser",
+  "domini": [
+   "famila.it"
+  ],
+  "pagina": "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni",
+  "link_volantino": "promo\\.famila\\.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/[a-z0-9-]+/?$",
+  "link_promozione": "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/{alias}",
+  "pagina_pdf": "/pdf",
+  "escludi": "maxiclick|sponsor",
+  "kimbino": false,
+  "massimo": 8,
+  "luogo": "Famila Superstore San Giuliano Milanese-Civesio",
+  "modes": {
+   "website": {}
+  }
+ },
+ "Tigros": {
+  "metodo": "browser",
+  "domini": [
+   "tigros.it"
+  ],
+  "pagina": "https://www.tigros.it/volantini/",
+  "link_volantino": "tigros\\.it/volantini/\\d+/?$",
+  "solo_browser": true,
+  "massimo": 4,
+  "modes": {
+   "website": {}
+  }
  }
 }

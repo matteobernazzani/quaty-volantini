@@ -66,6 +66,7 @@ def chiave_link(u):
     """stesso volantino anche con parametri diversi (?shem=…, #pagina): dominio senza www + percorso"""
     s = urllib.parse.urlsplit((u or "").strip())
     path = re.sub(r"(?:/view/flyer)?/page/\d+/?$", "", s.path).rstrip("/")     # Lidl: …/view/flyer/page/1 = stesso volantino
+    path = re.sub(r"(/promozioni/[^/]+)/pdf$", r"\1", path)                    # Famila: …/promozioni/<nome>/pdf = stesso volantino
     # VolantinoPiù: lo stesso volantino è volantino3007300pv9.html (pagina) o redirect30073.html (scheda del negozio), in ogni negozio
     m = re.match(r"^/(?:redirect(\d+)|volantino(\d+)00(?:pv\d+)?)\.html$", s.path) if "volantinopiu" in s.netloc else None
     if m:
@@ -190,9 +191,9 @@ def salva_pdf(b, cart):
         import pymupdf as fitz
     except ImportError:
         import fitz
+    doc = fitz.open(stream=b, filetype="pdf")             # se il PDF non si apre le immagini già salvate restano
     for f in cart.glob("p[0-9]*.jpg"):
         f.unlink()
-    doc = fitz.open(stream=b, filetype="pdf")
     testi = []
     for i, pg in enumerate(doc, 1):
         pg.get_pixmap(dpi=110).save(str(cart / f"p{i:02d}.jpg"), jpg_quality=85)
@@ -292,6 +293,10 @@ def scarica(url, catena, massimo, luogo="", ignora_pdf=False):
         try:
             ct = (r.headers.get("content-type") or "").lower()
             if ignora_pdf and ("pdf" in ct or "json" in ct):  # es. Sigma: il PDF del sito è solo la copertina, valgono le pagine sfogliate
+                return
+            if "pdf" in ct and r.status == 206:           # PDF servito a pezzi (Famila): si riscarica intero più sotto
+                if not pdf_json:
+                    pdf_json.append(r.url)
                 return
             if "pdf" in ct and not pdf and not re.search(r"privacy|cookie|regolament|condizion|termini", r.url, re.I):
                 b = r.body()
@@ -602,6 +607,8 @@ def un_link(u, catena, massimo, luogo, conosciuti=None):
                 return da_pdf_link(pdf, raw, catena)
         except Exception as e:
             print(f"  PDF {pdf} non scaricato ({e}), uso la pagina")
+    if f.get("pagina_pdf") and "/promozioni/" in finale and not finale.split("?")[0].rstrip("/").endswith(f["pagina_pdf"]):   # es. Famila: …/pdf mostra il PDF
+        finale = finale.split("?")[0].split("#")[0].rstrip("/") + f["pagina_pdf"]
     if f.get("parametro_pdf") and f["parametro_pdf"] not in finale:          # es. Eurospin: showPdf=true fa scaricare il PDF
         finale += ("&" if "?" in finale else "?") + f["parametro_pdf"]
     return scarica(finale, catena, massimo, luogo or (f.get("luogo") if f.get("metodo") == "browser-luogo" else "") or "", f.get("ignora_pdf", False))
@@ -744,7 +751,9 @@ def link_con_browser(f, nome=""):
     with sync_playwright() as p:
         br = p.chromium.launch(); ctx = br.new_context(locale="it-IT", user_agent=UA, viewport={"width": 1400, "height": 1800})
         ctx.on("response", on_resp)
-        pg = ctx.new_page(); pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000); time.sleep(3)
+        pg = ctx.new_page()
+        for _ in range(f.get("visite", 1)):               # Despar: la prima visita porta alla homepage e ricorda il negozio
+            pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000); time.sleep(3)
         for s in COOKIE:
             try:
                 el = pg.locator(s).first
