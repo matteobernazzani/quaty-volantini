@@ -29,7 +29,7 @@ Con --mode website|official|preview sceglie come trovare il volantino (vedi flye
 modalità predefinita: la più sicura tra quelle riuscite all'ultimo tentativo (mode-history.json sul ramo anteprime).
 Le immagini servono solo a leggere i prezzi: non vengono pubblicate su quaty.app.
 """
-import argparse, hashlib, io, json, os, re, shutil, subprocess, time, urllib.parse
+import argparse, hashlib, io, json, os, re, shutil, subprocess, time, urllib.parse, unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -270,6 +270,7 @@ AVANTI = ["[aria-label*='next' i]", "[aria-label*='successiv' i]", "[aria-label*
 
 
 def slug(s):
+    s = "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))   # Tigotà → tigota, NaturaSì → naturasi
     return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-") or "volantino"
 
 
@@ -607,6 +608,15 @@ def un_link(u, catena, massimo, luogo, conosciuti=None):
                 return da_pdf_link(pdf, raw, catena)
         except Exception as e:
             print(f"  PDF {pdf} non scaricato ({e}), uso la pagina")
+    if f.get("solo_pdf"):                                  # NaturaSì, Tigotà: dalla pagina del volantino al suo PDF
+        pdf = pdf_di_pagina(f, u) or pdf_di_pagina(f, finale)
+        if pdf:
+            print(f"{u} → {pdf}")
+            _, raw = http(pdf, binary=True)
+            if raw[:5] == b"%PDF-":
+                if conosciuti and "sha1:" + hashlib.sha1(raw).hexdigest() in conosciuti:
+                    print(f"{pdf}: PDF già scaricato, salto"); return {"gia": True}
+                return da_pdf_link(pdf, raw, catena)
     if f.get("pagina_pdf") and "/promozioni/" in finale and not finale.split("?")[0].rstrip("/").endswith(f["pagina_pdf"]):   # es. Famila: …/pdf mostra il PDF
         finale = finale.split("?")[0].split("#")[0].rstrip("/") + f["pagina_pdf"]
     if f.get("parametro_pdf") and f["parametro_pdf"] not in finale:          # es. Eurospin: showPdf=true fa scaricare il PDF
@@ -676,7 +686,43 @@ def link_senza_browser(f):
         print("  pagina non letta senza browser:", e); return []
     hs = re.findall(r"""href=["']([^"'#]+)""", html_unescape(page))
     hs += link_dal_codice(f, html_unescape(page))
-    return sorted({urllib.parse.urljoin(base, h) for h in hs if re.search(f["link_volantino"], urllib.parse.urljoin(base, h))})
+    return sorted({urllib.parse.urljoin(base, h).replace(" ", "%20") for h in hs if re.search(f["link_volantino"], urllib.parse.urljoin(base, h))})
+
+
+def pdf_dalle_schede(pg, f):
+    """siti che danno il PDF solo dentro la scheda di ogni volantino, aperta con un clic dall'elenco (NaturaSì: il link diretto della
+    scheda risponde "pagina non trovata"). "clicca_pdf" = selettore delle schede; restituisce {link della scheda: link del PDF}"""
+    out = {}
+    pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000)
+    pg.wait_for_selector(f["clicca_pdf"], timeout=40_000)
+    for k in range(min(pg.locator(f["clicca_pdf"]).count(), 12)):
+        try:
+            if k:
+                pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000); pg.wait_for_selector(f["clicca_pdf"], timeout=40_000)
+            el = pg.locator(f["clicca_pdf"]).nth(k)
+            scheda = urllib.parse.urljoin(pg.url, el.get_attribute("href") or "")
+            el.evaluate("e => e.click()")                  # clic dal codice: il riquadro dei cookie può coprire la scheda
+            pg.wait_for_selector("a[href*='.pdf']", state="attached", timeout=40_000)
+            pdf = [h for h in pg.eval_on_selector_all("a[href*='.pdf']", "els => els.map(e => e.href)") if re.search(f["link_volantino"], h)]
+            if pdf:
+                out[scheda] = pdf[0].replace(" ", "%20")
+            print(f"  scheda {scheda}: {pdf[:1]}")
+        except Exception as e:
+            print(f"  scheda {k + 1} non aperta: {str(e).splitlines()[0]}")
+    return out
+
+
+def pdf_di_pagina(f, link):
+    """link di una pagina del volantino (non del PDF) → link del PDF, per le catene che lo indicano in chains/flyer-sources.json; None se non c'è"""
+    if not f.get("solo_pdf") or re.search(f["link_volantino"], link):
+        return None
+    if f.get("clicca_pdf"):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            br = p.chromium.launch(); pg = br.new_context(locale="it-IT", user_agent=UA, viewport={"width": 1400, "height": 1800}).new_page()
+            schede = pdf_dalle_schede(pg, f); br.close()
+        return next((v for k, v in schede.items() if chiave_link(k) == chiave_link(link)), None)
+    return next(iter(link_senza_browser(f)), None)
 
 
 def link_con_browser(f, nome=""):
@@ -752,6 +798,12 @@ def link_con_browser(f, nome=""):
         br = p.chromium.launch(); ctx = br.new_context(locale="it-IT", user_agent=UA, viewport={"width": 1400, "height": 1800})
         ctx.on("response", on_resp)
         pg = ctx.new_page()
+        if f.get("clicca_pdf"):
+            links = sorted(set(pdf_dalle_schede(pg, f).values()))
+            if not links:
+                foto(pg, "pagina")
+            br.close()
+            return links
         for _ in range(f.get("visite", 1)):               # Despar: la prima visita porta alla homepage e ricorda il negozio
             pg.goto(f["pagina"], wait_until="domcontentloaded", timeout=90_000); time.sleep(3)
         for s in COOKIE:

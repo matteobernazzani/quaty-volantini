@@ -98,7 +98,8 @@ def write_outcome(root, chain, mode, step, ok, detail, url=""):
 
 def merge(outcomes, history, sources):
     """aggiorna lo storico: in un giro, se ci sono scaricamenti contano quelli (basta uno riuscito), altrimenti la ricerca"""
-    sl = lambda s: re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
+    import unicodedata
+    sl = lambda s: re.sub(r"[^a-z0-9]+", "-", "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c)).lower()).strip("-")
     nomi = {sl(k): k for k in sources if not k.startswith("_")}
     gruppi = {}
     for o in outcomes:

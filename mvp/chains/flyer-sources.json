@@ -399,5 +399,41 @@
   ],
   "kimbino": false,
   "modes": {}
+ },
+ "NaturaSì": {
+  "metodo": "browser",
+  "domini": [
+   "naturasi.it"
+  ],
+  "pagina": "https://www.naturasi.it/offerte",
+  "link_volantino": "naturasi\\.it/photo/leaflets/.+\\.pdf$",
+  "clicca_pdf": "main a[href*='/offerte/']",
+  "solo_pdf": true,
+  "solo_browser": true,
+  "kimbino": false,
+  "massimo": 6,
+  "luogo": "volantini nazionali",
+  "modes": {
+   "website": {}
+  }
+ },
+ "Tigotà": {
+  "metodo": "browser",
+  "domini": [
+   "tigota.it"
+  ],
+  "pagina": "https://volantino.tigota.it/volantino/javascript/config.js",
+  "link_volantino": "volantino\\.tigota\\.it/volantino/files/.+\\.pdf$",
+  "link_costruito": {
+   "regex": "\"pdf\":\\{[^{}]*?\"url\":\"(files/[^\"]+?\\.pdf)\"",
+   "url": "https://volantino.tigota.it/volantino/{0}"
+  },
+  "solo_pdf": true,
+  "kimbino": false,
+  "massimo": 2,
+  "luogo": "volantino nazionale",
+  "modes": {
+   "website": {}
+  }
  }
 }

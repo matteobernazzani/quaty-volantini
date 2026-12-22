@@ -33,6 +33,8 @@ def get(url, binary=False):
 
 
 def slug(s):
+    import unicodedata
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))   # Tigotà → tigota
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
