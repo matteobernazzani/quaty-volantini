@@ -96,6 +96,7 @@ kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702
 kimbino.it/sigma/sigma-volantino-17-12-2026-9638673
 kimbino.it/sigma/sigma-volantino-ok-17-12-2026-9638672
 kimbino.it/sigma/sigma-volantino-superstore-17-12-2026-9638671
+kimbino.it/tigros/tigros-volantino-10-12-2026-9638172
 kimbino.it/unes/unes-volantino-16-12-2026-9638670
 lidl.it/c/volantino-lidl/s10018048
 lidl.it/l/it/volantini/fatti-numeri-e-storie-magazine-di-sostenibilita/ar/0
@@ -162,6 +163,7 @@ sha1:ef18f7bbeb8eb43df60abc35f33d786eb17758f6
 share.google/fxdrl8i1h7fayypb8
 spesaonline.unes.it/medias/p25-26-ridotto.pdf
 supersigma.com/wp-content/uploads/2026/11/volantinoweb-ap25.pdf
+tigros.it/volantini/232
 titolo:anteprima nuovo volantino md dal 15 al 31 dicembre 2026
 titolo:volantino esselunga dal 14 al 31 dicembre 2026 anteprima e offerte
 titolo:volantino esselunga dal 30 novembre al 13 dicembre 2026 anteprima e offerte

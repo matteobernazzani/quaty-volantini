@@ -369,10 +369,9 @@
   "domini": [
    "tigros.it"
   ],
-  "pagina": "https://www.tigros.it/volantini/",
-  "link_volantino": "tigros\\.it/volantini/\\d+/?$",
-  "solo_browser": true,
-  "massimo": 4,
+  "pagina": "https://www.kimbino.it/tigros/",
+  "link_volantino": "kimbino\\.it/tigros/tigros-volantino[a-z0-9-]*-\\d{5,}/?$",
+  "massimo": 3,
   "modes": {
    "website": {}
   }
