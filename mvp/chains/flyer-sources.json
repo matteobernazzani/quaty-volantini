@@ -375,5 +375,29 @@
   "modes": {
    "website": {}
   }
+ },
+ "Galassia": {
+  "metodo": "browser",
+  "domini": [
+   "ipergalassia.it"
+  ],
+  "pagina": "https://www.ipergalassia.it/punti-vendita/galassia-piacenza/promozioni",
+  "link_volantino": "ipergalassia\\.it/punti-vendita/galassia-piacenza/promozioni/[a-z0-9-]+/?$",
+  "link_promozione": "https://www.ipergalassia.it/punti-vendita/galassia-piacenza/promozioni/{alias}",
+  "parametro_pdf": "showPdf=true",
+  "kimbino": false,
+  "massimo": 8,
+  "luogo": "Galassia Piacenza, via Gorgni 20/A",
+  "modes": {
+   "website": {}
+  }
+ },
+ "C+C Maxigross": {
+  "metodo": "pdf",
+  "domini": [
+   "ccmaxigross-online.it"
+  ],
+  "kimbino": false,
+  "modes": {}
  }
 }

@@ -50,7 +50,7 @@ LUOGO_OK = ["button:has-text('Seleziona questo')", "button:has-text('Scegli')", 
 
 
 # siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisione di Matteo del 22/12/2026)
-BLOCKED_SITES = ("confrontavolantini.com",)
+BLOCKED_SITES = ("confrontavolantini.com", "centrovolantini.it")
 
 
 def blocked(u):
