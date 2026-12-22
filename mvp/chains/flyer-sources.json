@@ -428,10 +428,48 @@
    "regex": "\"pdf\":\\{[^{}]*?\"url\":\"(files/[^\"]+?\\.pdf)\"",
    "url": "https://volantino.tigota.it/volantino/{0}"
   },
-  "solo_pdf": true,
   "kimbino": false,
   "massimo": 2,
   "luogo": "volantino nazionale",
+  "modes": {
+   "website": {}
+  },
+  "immagini_pagine": {
+   "pagina": "https://volantino.tigota.it/volantino/javascript/config.js",
+   "regex": "\"l\":\"(files/page/\\d+\\.jpg)\"",
+   "url": "https://volantino.tigota.it/volantino/{0}",
+   "titolo": "\"loadingCaption\":\"([^\"]+)\""
+  }
+ },
+ "IperSoap": {
+  "metodo": "browser",
+  "domini": [
+   "ipersoap.com"
+  ],
+  "pagina": "https://www.ipersoap.com/volantino-ipersoap/",
+  "link_volantino": "ipersoap\\.com/wp-content/uploads/.+\\.pdf$",
+  "escludi": "privacy|cookie|regolament|bilancio",
+  "kimbino": false,
+  "massimo": 3,
+  "luogo": "volantino unico PiùMe / IperSoap",
+  "modes": {
+   "website": {}
+  }
+ },
+ "Caddy's": {
+  "metodo": "browser",
+  "domini": [
+   "caddys.it",
+   "shopfully.com",
+   "shopfully.cloud"
+  ],
+  "pagina": "https://www.caddys.it/nuovo-volantino.html",
+  "link_volantino": "/flyer/\\d+",
+  "solo_browser": true,
+  "interattivo": true,
+  "kimbino": false,
+  "massimo": 4,
+  "luogo": "posizione predefinita del sito (Roma)",
   "modes": {
    "website": {}
   }
