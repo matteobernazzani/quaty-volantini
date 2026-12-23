@@ -594,6 +594,11 @@ def un_link(u, catena, massimo, luogo, conosciuti=None):
         r = da_kimbino(finale, catena, conosciuti)
         if r:
             return r
+    if "promovolantini" in dom and (m := re.search(r"-(\d{4,})/?$", finale.split("?")[0])):   # pagine nell'HTML: cdn…/thumb/<larghezza>/it/<catena>/<id>/<impronta>.webp
+        r = da_immagini(u, catena, {"immagini_pagine": {"pagina": finale, "regex": rf"(cdn\.nuolaidos\.lt/thumb/1920/it/\d+/{m[1]}/[0-9a-f]+\.webp)",
+                                                        "url": "https://{0}", "titolo": r"<title>(.*?)</title>"}})
+        if r:
+            return r
     if "scontrinofelice" in dom:
         import previews
         pulito = finale.split("?")[0].split("#")[0]        # senza ?shem=… : il nome della catena si legge dalla fine del link
