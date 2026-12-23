@@ -954,6 +954,8 @@ def trova(nome, conosciuti=None, solo_cerca=False, mode=""):
     nome, src = fonte_per("", nome)
     if not src:
         print(f"{cercato}: catena non presente in chains/flyer-sources.json"); return
+    if FM.configured(src) == ["pdf"]:                      # nessuna fonte da cercare: non è un errore, il volantino arriva dal PDF caricato nell'Admin
+        print(f"{nome}: solo PDF, saltata (Admin → Processi → Ricerca volantini → «PDF del volantino»)"); return
     if not mode:                                           # automatico: anteprima → sito ufficiale → stop
         ant = [(d, l) for d, l in cerca_anteprime(nome, src) if chiave_volantino(l, {}) not in (conosciuti or noti())]
         _, fine = volantini_di_linea(nome)
