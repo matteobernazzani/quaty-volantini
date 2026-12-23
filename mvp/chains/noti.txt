@@ -68,6 +68,7 @@ ilgigante.net/volantini/dettaglio?flyer-id=1751767
 ilgigante.net/volantini/dettaglio?flyer-id=1767413
 ilgigante.net/volantini/dettaglio?flyer-id=1767415
 ilgigante.net/volantini/dettaglio?flyer-id=1778323
+insmercato-cdn.it/insmercato/volantino/1/iruhjg/a
 insmercato-cdn.it/insmercato/volantino/25/ploqaw/a
 insmercato-cdn.it/insmercato/volantino/26/asdfgh/a
 iperal.it
@@ -95,16 +96,19 @@ journalextra.dm-drogeriemarkt.it/jex_dicembre_2_24-11_ita_
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-albano-laziale-19-12-2026-9638749
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-cesar-vol-18-21-12-2026-9638760
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-roma-19-12-2026-9638646
+kimbino.it/aldi/aldi-volantino-28-12-2026-9638807
 kimbino.it/basko/basko-volantino-aspettando-il-natale-da-martedi-10-11-2026-6174227
 kimbino.it/basko/basko-volantino-idee-regalo-da-giovedi-26-11-2026-6175607
 kimbino.it/basko/basko-volantino-natale-da-martedi-17-11-2026-6175192
 kimbino.it/basko/basko-volantino-natale-iper-07-12-2026-9638137
 kimbino.it/basko/basko-volantino-natale-super-07-12-2026-9638135
+kimbino.it/conad/conad-volantino-city-lazio-29-12-2026-9638834
 kimbino.it/eurospin/eurospin-volantino-04-01-2027-9638750
 kimbino.it/ipercoop/ipercoop-volantino-17-12-2026-9638675
 kimbino.it/ipercoop/ipercoop-volantino-expert-11-12-2026-9638343
 kimbino.it/ipercoop/ipercoop-volantino-wow-17-12-2026-9638695
 kimbino.it/pam/pam-volantino-17-12-2026-9638710
+kimbino.it/pam/pam-volantino-prossimita-02-01-2027-9638831
 kimbino.it/penny
 kimbino.it/penny/penny-volantino-02-11-2026-9638702
 kimbino.it/penny/penny-volantino-17-12-2026-9638662
