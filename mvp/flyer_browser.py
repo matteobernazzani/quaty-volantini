@@ -920,6 +920,33 @@ def cerca_anteprime(nome, src):
     return sorted(trovati)[:src.get("massimo_anteprime", 3)]
 
 
+def riserva_kimbino(nome, src, conosciuti):
+    """Quando il sito della catena non risponde o blocca i server di GitHub (es. Carrefour, Esselunga): i volantini recenti su
+    kimbino.it/<catena>/ che non abbiamo, anche se iniziano durante quello già caricato (es. Carrefour "Offerte extra").
+    Il link di kimbino è diverso da quello ufficiale: un volantino con la stessa data di inizio di uno già caricato è lo stesso."""
+    k = src.get("kimbino", slug(nome))
+    if not k:
+        return []
+    inizi = set()
+    for p in (Path(__file__).parent / "data").glob("*.json"):
+        try:
+            d = json.loads(p.read_text())
+            if d.get("chain") == nome:
+                inizi.add(d.get("start_date"))
+        except Exception:
+            pass
+    oggi, out = date.today(), []
+    for l in link_senza_browser({"pagina": f"https://www.kimbino.it/{k}/", "link_volantino": rf"kimbino\.it/{re.escape(k)}/[a-z0-9-]*volantino[a-z0-9-]*-\d{{5,}}/?$"}):
+        m = re.search(r"-(\d{2})-(\d{2})-(\d{4})-\d{5,}/?$", l)
+        if not m or re.search(src.get("escludi") or r"viaggi", l, re.I) or re.search(r"viaggi|-wow-", l):
+            continue
+        da = f"{m[3]}-{m[2]}-{m[1]}"
+        if da >= (oggi - timedelta(days=14)).isoformat() and da not in inizi and chiave_link(l) not in conosciuti:
+            out.append((da, l))
+    print(f"  riserva kimbino.it/{k}: {len(out)} volantini recenti non ancora caricati")
+    return [l for _, l in sorted(out)]
+
+
 def trova(nome, conosciuti=None, solo_cerca=False, mode=""):
     """cerca i volantini in corso dalla pagina della catena in chains/flyer-sources.json e scarica solo quelli nuovi"""
     t0 = time.time()
@@ -980,6 +1007,13 @@ def trova(nome, conosciuti=None, solo_cerca=False, mode=""):
         error = "il link salvato è di un volantino già caricato: serve il link di quello nuovo"
     print(f"{nome}: {len(links)} volantini trovati ({modo}), {len(nuovi)} nuovi, {len(gia)} già scaricati o caricati")
     [print("  - nuovo:", l) for l in nuovi]; [print("  - già noto:", l) for l in gia]
+    # il sito ufficiale non ha dato nulla di utile: si guarda su kimbino.it prima di dire "errore"
+    if mode != "preview" and (error or not links):
+        motivo = error or "nessun volantino leggibile (di solito un blocco del sito)"
+        extra += [l for l in riserva_kimbino(nome, src, conosciuti) if l not in extra]
+        if extra:
+            modo, error = "da kimbino.it, sito ufficiale non utilizzabile", ""
+            print(f"  sito ufficiale: {motivo}; volantini presi da kimbino.it")
     if extra:
         links += extra; nuovi = extra + nuovi
     massimo = f.get("massimo", 8)
