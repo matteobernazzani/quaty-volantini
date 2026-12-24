@@ -1,0 +1,125 @@
+Volantino digitale: sfoglia le offerte
+
+----
+
+window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'DC-14722961');
+
+
+
+
+  gtag('event', 'conversion', {
+    'allow_custom_scripts': true,
+    'send_to': 'DC-14722961/arca_00/promo0+standard'
+  });
+
+
+<img src="https://ad.doubleclick.net/ddm/activity/src=14722961;type=arca_00;cat=promo0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=;gdpr_consent=;ord=1?" width="1" height="1" alt=""/>
+
+----
+
+(function(n,q){function r(){var n=t.createElement("iframe");return n.height=0,n.width=0,n.style.display="none",n.style.visibility="hidden",n}function u(n){t.body.appendChild(n)}var t=document,i="https://vf.r3f.technology/vf/sync/tags/";if(typeof fetch=="function")fetch(i+"js/"+n).then(function(n){return n.json()}).then(function(n){var t=r();var b=n.Body;q=q?"?"+q:q;t.srcdoc=b.replace("ipt>","ipt>var q='"+q+"';");u(t)});else{var t=r();t.src=i+n;u(t)}})(2224,'');
+
+
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'DC-14722961');
+
+
+
+
+  gtag('event', 'conversion', {
+    'allow_custom_scripts': true,
+    'send_to': 'DC-14722961/arca_00/allsi0+standard'
+  });
+
+
+<img src="https://ad.doubleclick.net/ddm/activity/src=14722961;type=arca_00;cat=allsi0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=;gdpr_consent=;ord=1?" width="1" height="1" alt=""/>
+
+----
+
+window._adftrack = Array.isArray(window._adftrack) ? window._adftrack : (window._adftrack ? [window._adftrack] : []);
+    window._adftrack.push({
+        HttpHost: 'track.adform.net',
+        pm: 3573580,
+        divider: encodeURIComponent('|'),
+        pagename: encodeURIComponent('RD_Arcaplanet_LPOpen')
+    });
+    (function () { var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = 'https://s2.adform.net/banners/scripts/st/trackpoint-async.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x); })();
+
+
+
+    <p style="margin:0;padding:0;border:0;">
+        <img src="https://track.adform.net/Serving/TrackPoint/?pm=3573580&ADFPageName=RD_Arcaplanet_LPOpen&ADFdivider=|" width="1" height="1" alt="" />
+    </p>
+
+
+
+
+
+
+
+try{if(0===parent.location.href.indexOf("https://track.adform.net")){parent._adftrack=Array.isArray(parent._adftrack)?parent._adftrack:parent._adftrack?[parent._adftrack]:[];for(let t=0;t<_adftrack.length;t++)parent._adftrack.push(_adftrack[t]);!function(){var t=parent.document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://s2.adform.net/banners/scripts/st/trackpoint-async.js";var a=parent.document.getElementsByTagName("script")[0];a.parentNode.insertBefore(t,a)}()}}catch(t){}
+
+----
+
+!function(_window, _document) {
+        var ZEM_TAG_ID='112200';
+        if (_window.zemApi) {var toArray = function(object) {    return Object.prototype.toString.call(object) === '[object Array]' ? object : [object];};_window.zemApi.marketerId = toArray(_window.zemApi.marketerId).concat(toArray(ZEM_TAG_ID));return;}
+        var api = _window.zemApi = function() {api.dispatch ? api.dispatch.apply(api, arguments) : api.queue.push(arguments);};api.version = '1.0';api.loaded = true;api.marketerId = ZEM_TAG_ID;api.queue = [];var tag = _document.createElement('script');tag.async = true;tag.src = '//js-tag.zemanta.com/zcpt.js';tag.type = 'text/javascript';var script = _document.getElementsByTagName('script')[0];script.parentNode.insertBefore(tag, script);
+    }(window, document);
+    zemApi('track', 'PAGE_VIEW');
+
+<img src="//p1.zemanta.com/v2/p/ns/112200/PAGE_VIEW/" referrerpolicy="no-referrer-when-downgrade" height="1" width="1" border="0" alt="" />
+
+
+    zemApi('track', 'Promo_LP');
+
+<img src="//p1.zemanta.com/v2/p/ns/112200/Promo_LP/" referrerpolicy="no-referrer-when-downgrade" height="1" width="1" border="0" alt="" />
+
+----
+
+!function(_window, _document) {
+        var ZEM_TAG_ID='112200';
+        if (_window.zemApi) {var toArray = function(object) {    return Object.prototype.toString.call(object) === '[object Array]' ? object : [object];};_window.zemApi.marketerId = toArray(_window.zemApi.marketerId).concat(toArray(ZEM_TAG_ID));return;}
+        var api = _window.zemApi = function() {api.dispatch ? api.dispatch.apply(api, arguments) : api.queue.push(arguments);};api.version = '1.0';api.loaded = true;api.marketerId = ZEM_TAG_ID;api.queue = [];var tag = _document.createElement('script');tag.async = true;tag.src = '//js-tag.zemanta.com/zcpt.js';tag.type = 'text/javascript';var script = _document.getElementsByTagName('script')[0];script.parentNode.insertBefore(tag, script);
+    }(window, document);
+    zemApi('track', 'PAGE_VIEW');
+
+<img src="//p1.zemanta.com/v2/p/ns/112200/PAGE_VIEW/" referrerpolicy="no-referrer-when-downgrade" height="1" width="1" border="0" alt="" />
+
+
+    zemApi('track', 'AllSite');
+
+<img src="//p1.zemanta.com/v2/p/ns/112200/AllSite/" referrerpolicy="no-referrer-when-downgrade" height="1" width="1" border="0" alt="" />
+
+----
+
+window._adftrack = Array.isArray(window._adftrack) ? window._adftrack : (window._adftrack ? [window._adftrack] : []);
+    window._adftrack.push({
+        HttpHost: 'track.adform.net',
+        pm: 3573580,
+        divider: encodeURIComponent('|'),
+        pagename: encodeURIComponent('RD_Arcaplanet_LPOpen')
+    });
+    (function () { var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = 'https://s2.adform.net/banners/scripts/st/trackpoint-async.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x); })();
+
+
+
+    <p style="margin:0;padding:0;border:0;">
+        <img src="https://track.adform.net/Serving/TrackPoint/?pm=3573580&ADFPageName=RD_Arcaplanet_LPOpen&ADFdivider=|" width="1" height="1" alt="" />
+    </p>
+
+
+
+
+
+
+
+try{if(0===parent.location.href.indexOf("https://track.adform.net")){parent._adftrack=Array.isArray(parent._adftrack)?parent._adftrack:parent._adftrack?[parent._adftrack]:[];for(let t=0;t<_adftrack.length;t++)parent._adftrack.push(_adftrack[t]);!function(){var t=parent.document.createElement("script");t.type="text/javascript",t.async=!0,t.src="https://s2.adform.net/banners/scripts/st/trackpoint-async.js";var a=parent.document.getElementsByTagName("script")[0];a.parentNode.insertBefore(t,a)}()}}catch(t){}

@@ -1,0 +1,28 @@
+{
+ "catena": "Conad",
+ "data": "2026-12-22",
+ "secondi": 0,
+ "modo": "link diretto",
+ "mode": "official",
+ "error": "il link salvato è di un volantino già caricato: serve il link di quello nuovo",
+ "alternatives": [
+  "website",
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548",
+  "https://www.kimbino.it/conad/conad-volantino-city-lazio-29-12-2026-9638834/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/conad/conad-volantino-city-lazio-29-12-2026-9638834/"
+ ],
+ "gia_noti": [
+  "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/conad/conad-volantino-city-lazio-29-12-2026-9638834/"
+ ]
+}

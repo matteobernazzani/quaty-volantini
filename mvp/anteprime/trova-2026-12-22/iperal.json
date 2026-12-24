@@ -1,0 +1,43 @@
+{
+ "catena": "Iperal",
+ "data": "2026-12-22",
+ "secondi": 2,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://cataloghi.iperal.it/books/CATALOGO-NATALE-2026/",
+  "https://cataloghi.iperal.it/books/Expert-sottoprezzo/",
+  "https://cataloghi.iperal.it/books/LaProfumeria17_def/",
+  "https://cataloghi.iperal.it/books/Promo22_Giocattolo_def/",
+  "https://cataloghi.iperal.it/books/Promo24_IdeeRegaloFood_def2/",
+  "https://iperal.volantinopiu.com/volantino3003900.html",
+  "https://iperal.volantinopiu.com/volantino3004000.html",
+  "https://iperal.volantinopiu.com/volantino3004100.html",
+  "https://iperal.volantinopiu.com/volantino3004300.html",
+  "https://iperal.volantinopiu.com/ws/igiene_bellezza.php"
+ ],
+ "nuovi": [
+  "https://iperal.volantinopiu.com/ws/igiene_bellezza.php"
+ ],
+ "gia_noti": [
+  "https://cataloghi.iperal.it/books/CATALOGO-NATALE-2026/",
+  "https://cataloghi.iperal.it/books/Expert-sottoprezzo/",
+  "https://cataloghi.iperal.it/books/LaProfumeria17_def/",
+  "https://cataloghi.iperal.it/books/Promo22_Giocattolo_def/",
+  "https://cataloghi.iperal.it/books/Promo24_IdeeRegaloFood_def2/",
+  "https://iperal.volantinopiu.com/volantino3003900.html",
+  "https://iperal.volantinopiu.com/volantino3004000.html",
+  "https://iperal.volantinopiu.com/volantino3004100.html",
+  "https://iperal.volantinopiu.com/volantino3004300.html"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://iperal.volantinopiu.com/ws/igiene_bellezza.php"
+ ]
+}

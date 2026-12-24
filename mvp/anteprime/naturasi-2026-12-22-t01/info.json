@@ -1,0 +1,12 @@
+{
+ "url": "https://www.naturasi.it/offerte",
+ "title": "NaturaSì, Offerte del mese dicembre 2026",
+ "chain": "naturasi",
+ "downloaded": "2026-12-22",
+ "downloaded_at": "2026-12-22T14:35:19+00:00",
+ "pdf": "https://www.naturasi.it/photo/leaflets/2026/12/09/280/Offerte%20del%20mese.pdf",
+ "pages": 34,
+ "text_chars": 56766,
+ "sha1": "ffa29d97dc75a14694d3acd69e67383e7670851f",
+ "recipe": "pdf mandato da Matteo"
+}

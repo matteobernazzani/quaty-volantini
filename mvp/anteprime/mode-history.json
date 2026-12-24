@@ -1,0 +1,310 @@
+{
+ "Acqua e Sapone": {
+  "default": "preview",
+  "preview": {
+   "detail": "16 pagine scaricate",
+   "last_ok": "2026-12-22T14:51:03Z",
+   "url": "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-acqua-e-sapone/"
+  }
+ },
+ "Aldi": {
+  "default": "website",
+  "preview": {
+   "detail": "35 pagine scaricate",
+   "last_ok": "2026-12-22T14:51:44Z",
+   "url": "https://www.kimbino.it/aldi/aldi-volantino-28-12-2026-9638807/"
+  },
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-19T11:18:41Z",
+   "url": "https://volantino.aldi.it/aldi_offerte_da_lunedi_21_dicembre/page/1"
+  }
+ },
+ "Arcaplanet": {
+  "default": "website",
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:12Z",
+   "url": "https://www.arcaplanet.it/volantino-mese?flyer-id=16152"
+  }
+ },
+ "Basko": {
+  "default": "website",
+  "official": {
+   "detail": "la pagina non mostra nessun volantino (link sbagliato, scaduto o non ancora pubblicato)",
+   "last_error": "2026-12-23T08:24:44Z",
+   "last_ok": "2026-12-23T08:19:05Z",
+   "url": "https://www.promovolantini.it/basko/volantino-attuale-di-basko-super-offerte-a-sannazzaro-valido-dal-venerdi-18-12-2026-al-lunedi-04-01-2027-123171"
+  },
+  "preview": {
+   "detail": "16 pagine scaricate",
+   "last_ok": "2026-12-20T22:37:05Z",
+   "url": "https://www.kimbino.it/basko/basko-volantino-apertura-sannazzaro-07-12-2026-9638066/"
+  },
+  "website": {
+   "detail": "11 pagine scaricate",
+   "last_ok": "2026-12-22T14:52:56Z",
+   "url": "https://www.kimbino.it/basko/basko-volantino-aspettando-il-natale-da-martedi-10-11-2026-6174227/"
+  }
+ },
+ "C+C Maxigross": {
+  "default": null
+ },
+ "Caddy's": {
+  "default": null,
+  "website": {
+   "detail": "35 pagine scaricate",
+   "last_ok": "2026-12-22T14:20:09Z",
+   "url": "https://viewer-whitelabel.shopfully.cloud/flyer/1747172/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false"
+  }
+ },
+ "Carrefour": {
+  "default": "website",
+  "website": {
+   "detail": "18 pagine scaricate",
+   "last_error": "2026-12-22T14:47:22Z",
+   "last_ok": "2026-12-23T08:20:43Z",
+   "url": "https://www.kimbino.it/carrefour/carrefour-volantino-17-12-2026-9638628/"
+  }
+ },
+ "Conad": {
+  "default": "official",
+  "official": {
+   "detail": "28 pagine scaricate",
+   "last_error": "2026-12-19T11:18:40Z",
+   "last_ok": "2026-12-23T08:21:34Z",
+   "url": "https://www.kimbino.it/conad/conad-volantino-29-12-2026-9638851/"
+  }
+ },
+ "DPiù": {
+  "default": "website",
+  "website": {
+   "detail": "2 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:48:18Z",
+   "url": "https://dpiu.maxidi.it/punti-vendita/d-castelfranco-emilia/promozioni/d-ap-28-buon-natale"
+  }
+ },
+ "Despar": {
+  "default": "website",
+  "official": {
+   "detail": "21 pagine scaricate",
+   "last_ok": "2026-12-22T12:41:09Z",
+   "url": "https://volantino.despar.it/leaflet-despar/2026-os26-2026-ds-alto-adige/"
+  },
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:48:09Z",
+   "url": "https://volantino.despar.it/leaflet-despar/2026-os26-2026-ds-alto-adige/"
+  }
+ },
+ "Esselunga": {
+  "default": "preview",
+  "preview": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-23T08:20:08Z",
+   "url": "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-esselunga/"
+  },
+  "website": {
+   "detail": "la pagina non si apre: Page.goto: Timeout 90000ms exceeded.",
+   "last_error": "2026-12-22T14:50:33Z",
+   "last_ok": "2026-12-19T11:18:36Z"
+  }
+ },
+ "Eurospin": {
+  "default": "website",
+  "official": {
+   "detail": "1 pagine scaricate",
+   "last_ok": "2026-12-20T23:45:43Z",
+   "url": "https://confrontavolantini.com/anteprima/anteprima-nuovo-volantino-eurospin"
+  },
+  "preview": {
+   "detail": "16 pagine scaricate",
+   "last_ok": "2026-12-20T23:43:25Z",
+   "url": "https://confrontavolantini.com/anteprima/anteprima-nuovo-volantino-eurospin"
+  },
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-24T09:39:47Z",
+   "url": "https://flyer.eurospin.com/it-it/punti-vendita/eurospin-italia/promozioni/p29-2026-sapori-in-festa-natale"
+  }
+ },
+ "Famila": {
+  "default": "website",
+  "official": {
+   "detail": "4 pagine scaricate",
+   "last_ok": "2026-12-22T12:47:05Z",
+   "url": "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-sapori-regionali-5"
+  },
+  "website": {
+   "detail": "4 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:48:05Z",
+   "url": "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-natale"
+  }
+ },
+ "Galassia": {
+  "default": "website",
+  "website": {
+   "detail": "6 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:48:14Z",
+   "url": "https://www.ipergalassia.it/punti-vendita/galassia-piacenza/promozioni/iper-gal-catalogo-giocattoli"
+  }
+ },
+ "IN's": {
+  "default": "website",
+  "website": {
+   "detail": "24 pagine scaricate",
+   "last_ok": "2026-12-22T14:52:07Z",
+   "url": "https://insmercato-cdn.it/insmercato/volantino/1/iruhjg/A/"
+  }
+ },
+ "Il Gigante": {
+  "default": "website",
+  "website": {
+   "detail": "3 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:46Z"
+  }
+ },
+ "Iper": {
+  "default": "website",
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:47Z",
+   "url": "https://volantini.iper.it/punti-vendita/iper-arese/promozioni/natale-di-convenienza-1-26/"
+  }
+ },
+ "IperSoap": {
+  "default": "website",
+  "website": {
+   "detail": "2 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:48:11Z",
+   "url": "https://www.ipersoap.com/wp-content/uploads/2026/11/CATALOGO-NATALE-2026-HQ.pdf"
+  }
+ },
+ "Iperal": {
+  "default": "website",
+  "website": {
+   "detail": "8 pagine scaricate",
+   "last_ok": "2026-12-22T14:51:15Z",
+   "url": "https://iperal.volantinopiu.com/ws/igiene_bellezza.php"
+  }
+ },
+ "Ipercoop": {
+  "default": "website",
+  "website": {
+   "detail": "38 pagine scaricate",
+   "last_ok": "2026-12-22T14:50:45Z",
+   "url": "https://negozi.volantinopiu.com/redirect30086.html?id_pv=9"
+  }
+ },
+ "Lidl": {
+  "default": "official",
+  "official": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:04Z",
+   "url": "https://www.lidl.it/l/it/volantini/offerte-valide-dal-17-12-al-27-12-volantino-settimanale-KA/view/flyer/page/1"
+  }
+ },
+ "MD": {
+  "default": "preview",
+  "preview": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:38Z",
+   "url": "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-md/"
+  }
+ },
+ "NaturaSì": {
+  "default": null,
+  "website": {
+   "detail": "«Ricerca automatica» non è configurata per questa catena",
+   "last_error": "2026-12-23T08:20:04Z"
+  }
+ },
+ "PAM": {
+  "default": "website",
+  "website": {
+   "detail": "16 pagine scaricate",
+   "last_ok": "2026-12-22T14:51:47Z",
+   "url": "https://www.kimbino.it/pam/pam-volantino-prossimita-02-01-2027-9638831/"
+  }
+ },
+ "Penny": {
+  "default": "website",
+  "website": {
+   "detail": "14 pagine scaricate",
+   "last_ok": "2026-12-22T14:52:44Z",
+   "url": "https://www.kimbino.it/penny/penny-volantino-02-11-2026-9638702/"
+  }
+ },
+ "Sigma": {
+  "default": "website",
+  "official": {
+   "detail": "3 pagine scaricate",
+   "last_ok": "2026-12-20T22:17:51Z",
+   "url": "https://digitalflyers-ceu.supersigma.com/punti-vendita/ok-sigma-di-milano-viale-bligny/promozioni/ok-sigma-promo-25/pdf"
+  },
+  "preview": {
+   "detail": "20 pagine scaricate",
+   "last_ok": "2026-12-21T19:16:43Z",
+   "url": "https://www.kimbino.it/sigma/sigma-volantino-17-12-2026-9638673/"
+  },
+  "website": {
+   "detail": "3 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:41Z",
+   "url": "https://digitalflyers-ceu.supersigma.com/punti-vendita/sigma-di-milano-maira/promozioni/biancaevolta-ctg-iv"
+  }
+ },
+ "Tigotà": {
+  "default": "website",
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_error": "2026-12-22T14:12:22Z",
+   "last_ok": "2026-12-22T14:48:09Z",
+   "url": "https://volantino.tigota.it/volantino/files/12_dicembre_ITA%20COUPON.pdf"
+  }
+ },
+ "Tigros": {
+  "default": "website",
+  "official": {
+   "detail": "la pagina non mostra nessun volantino (link sbagliato, scaduto o non ancora pubblicato)",
+   "last_error": "2026-12-22T12:45:34Z",
+   "url": "https://www.tigros.it/volantini/232"
+  },
+  "preview": {
+   "detail": "32 pagine scaricate",
+   "last_ok": "2026-12-22T12:47:53Z",
+   "url": "https://www.kimbino.it/tigros/tigros-volantino-10-12-2026-9638172/"
+  },
+  "website": {
+   "detail": "40 pagine scaricate",
+   "last_ok": "2026-12-22T14:53:21Z",
+   "url": "https://www.kimbino.it/tigros/tigros-volantino-natale-da-venerdi-27-11-2026-6175650/"
+  }
+ },
+ "Unes": {
+  "default": "website",
+  "preview": {
+   "detail": "24 pagine scaricate",
+   "last_ok": "2026-12-19T11:06:39Z",
+   "url": "https://www.kimbino.it/unes/unes-volantino-16-12-2026-9638670/"
+  },
+  "website": {
+   "detail": "12 pagine scaricate",
+   "last_ok": "2026-12-22T14:51:31Z",
+   "url": "https://www.spesaonline.unes.it/medias/12-PAG-p26-26RIDOTTO.pdf?context=bWFzdGVyfHJvb3R8MzY1MjEwOHxhcHBsaWNhdGlvbi9wZGZ8YURkaUwyZ3hOeTg1TVRFMk1ERXlNRFV5TlRFd0x6RXlJRkJCUnlCd01qWmZNalpTU1VSUFZGUlBMbkJrWmd8ODExZDM0ODQ0NDA1MGRjZGI0YzkzMGQzZjRlYmJmMzk1NTkyNjNiZTE3MTQ2ZDg0NWEyZTE1ZWQyOTExODIwYQ"
+  }
+ },
+ "dm": {
+  "default": "website",
+  "official": {
+   "detail": "la pagina non mostra nessun volantino (link sbagliato, scaduto o non ancora pubblicato)",
+   "last_error": "2026-12-22T00:56:23Z",
+   "last_ok": "2026-12-22T00:53:41Z",
+   "url": "https://journalextra.dm-drogeriemarkt.it/jou_novembre_2-_ita/"
+  },
+  "website": {
+   "detail": "1 volantini trovati, 0 nuovi",
+   "last_ok": "2026-12-22T14:47:57Z",
+   "url": "https://journalextra.dm-drogeriemarkt.it/jex_dicembre_2_24-11_ita_/"
+  }
+ }
+}

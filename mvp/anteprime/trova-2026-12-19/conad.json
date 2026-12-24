@@ -1,0 +1,23 @@
+{
+ "catena": "Conad",
+ "data": "2026-12-19",
+ "secondi": 0,
+ "modo": "link diretto",
+ "mode": "official",
+ "error": "il link salvato è di un volantino già caricato: serve il link di quello nuovo",
+ "alternatives": [
+  "website",
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

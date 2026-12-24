@@ -1,0 +1,29 @@
+{
+ "catena": "Penny",
+ "data": "2026-12-22",
+ "secondi": 1,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.kimbino.it/penny/penny-volantino-02-11-2026-9638702/",
+  "https://www.kimbino.it/penny/penny-volantino-17-12-2026-9638662/",
+  "https://www.kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/penny/penny-volantino-02-11-2026-9638702/"
+ ],
+ "gia_noti": [
+  "https://www.kimbino.it/penny/penny-volantino-17-12-2026-9638662/",
+  "https://www.kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702/"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/penny/penny-volantino-02-11-2026-9638702/"
+ ]
+}

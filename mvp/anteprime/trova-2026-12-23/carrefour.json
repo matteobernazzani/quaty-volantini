@@ -1,0 +1,30 @@
+{
+ "catena": "Carrefour",
+ "data": "2026-12-23",
+ "secondi": 5,
+ "modo": "da kimbino.it, sito ufficiale non utilizzabile",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.kimbino.it/carrefour/carrefour-volantino-17-12-2026-9638628/",
+  "https://www.kimbino.it/carrefour/carrefour-volantino-iper-offerte-extra-21-12-2026-9638765/",
+  "https://www.kimbino.it/carrefour/carrefour-volantino-market-offerte-extra-21-12-2026-9638766/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/carrefour/carrefour-volantino-17-12-2026-9638628/",
+  "https://www.kimbino.it/carrefour/carrefour-volantino-iper-offerte-extra-21-12-2026-9638765/",
+  "https://www.kimbino.it/carrefour/carrefour-volantino-market-offerte-extra-21-12-2026-9638766/"
+ ],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/carrefour/carrefour-volantino-17-12-2026-9638628/",
+  "https://www.kimbino.it/carrefour/carrefour-volantino-iper-offerte-extra-21-12-2026-9638765/",
+  "https://www.kimbino.it/carrefour/carrefour-volantino-market-offerte-extra-21-12-2026-9638766/"
+ ]
+}

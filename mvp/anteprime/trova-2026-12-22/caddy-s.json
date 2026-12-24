@@ -1,0 +1,33 @@
+{
+ "catena": "Caddy's",
+ "data": "2026-12-22",
+ "secondi": 8,
+ "modo": "con browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1747172/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1755375/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1755391/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1759693/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false"
+ ],
+ "nuovi": [
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1747172/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1755375/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1755391/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1759693/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false"
+ ],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1747172/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1755375/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1755391/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false",
+  "https://viewer-whitelabel.shopfully.cloud/flyer/1759693/1?language=it_it&propertyId=68ca88c9-705c-4340-8295-00c10ad302bd&originURL=https%3A%2F%2Fwww.caddys.it%2Fnuovo-volantino.html&profilingConsent=false"
+ ]
+}
