@@ -2,15 +2,48 @@
 ogni lavoro è arrotondato al minuto e reinstallava il browser). Le catene vanno in parallelo qui dentro, ognuna con la propria copia di
 mvp/ (così i nomi delle cartelle non si scontrano); i risultati finiscono in <uscita>/<NN>/, uno per lavoro, come gli artifact di prima.
 Valori da variabili d'ambiente (URL, CHAIN, MAXP, PDF, FIND, PLACE, MODE) oppure, se vuoti, da mvp/processes/values.json.
+FIND = "in scadenza" (esecuzione di ogni giorno): cerca solo le catene con un volantino finito da poco o che finisce entro 3 giorni e senza il
+successivo già caricato, in modalità automatica: prima l'anteprima, poi il sito della catena, altrimenti niente (regola di Matteo, 19/12/2026).
     python3 mvp/scripts/lotto_volantini.py <uscita>
+    python3 mvp/scripts/lotto_volantini.py --expiring      elenca solo le catene in scadenza
 Esce con errore (a fine lotto) se uno scaricamento è fallito."""
-import json, os, pathlib, re, shutil, subprocess, sys, time
+import datetime, json, os, pathlib, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 MVP = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(MVP))
+import flyer_modes  # noqa: E402
 PARALLELI = int(os.environ.get("PARALLELI") or 3)          # 2 CPU: oltre 3 browser insieme si rallentano a vicenda
-USCITA = pathlib.Path(sys.argv[1]).resolve()
+USCITA = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
 COPIE = MVP.parent / ".lavori"                             # dentro il repository: flyer_browser legge il ramo anteprime con git
+
+
+EXPIRING = "in scadenza"
+DAYS_BEFORE, DAYS_AFTER = 3, 10                             # finisce entro 3 giorni; finito da non più di 10 (poi si smette di cercare)
+
+
+def expiring(today=None, data=None, sources=None):
+    """catene da cercare oggi. Un volantino ha già il successivo se un altro della stessa catena finisce dopo e parte intorno alla sua fine:
+    un catalogo lungo partito settimane prima (vini, giocattoli) non conta, altrimenti nasconderebbe la scadenza del settimanale."""
+    t = today or datetime.date.today()
+    if sources is None:
+        sources = json.loads((MVP / "chains/flyer-sources.json").read_text())
+    if data is None:
+        data = [json.loads(f.read_text()) for f in sorted((MVP / "data").glob("*.json"))]
+    by, day = {}, datetime.date.fromisoformat
+    for d in data:
+        if isinstance(d, dict) and d.get("chain") and d.get("end_date"):
+            by.setdefault(d["chain"], []).append((day(d.get("start_date") or d["end_date"]), day(d["end_date"])))
+    out = []
+    for c, L in by.items():
+        src = sources.get(c)
+        if not isinstance(src, dict) or not [m for m in flyer_modes.configured(src) if m != "pdf"]:
+            continue                                        # nessuna fonte da cercare da soli
+        fine = [z for a, z in L if t - datetime.timedelta(days=DAYS_AFTER) <= z <= t + datetime.timedelta(days=DAYS_BEFORE)]
+        aperti = [z for z in fine if not any(z2 > z and a2 >= z - datetime.timedelta(days=3) for a2, z2 in L)]
+        if aperti:
+            out.append((min(aperti), c))
+    return [c for _, c in sorted(out)]
 
 
 def valori():
@@ -66,7 +99,14 @@ def lavoro(n, nome, argomenti, limite):
 
 
 def main():
+    if "--expiring" in sys.argv:
+        print(", ".join(expiring()) or "Nessuna catena in scadenza."); return
     catene, link, mode = valori()
+    if [c.lower() for c in catene] == [EXPIRING]:
+        catene, mode = expiring(), ""                      # automatico: anteprima, poi sito della catena, altrimenti niente
+        print("Catene in scadenza:", ", ".join(catene) or "nessuna", flush=True)
+        if not catene:
+            return
     if not catene and not link:
         sys.exit("Nessuna catena, nessun link e nessun PDF.")
     USCITA.mkdir(parents=True, exist_ok=True)
