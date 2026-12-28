@@ -505,5 +505,31 @@
   "modes": {
    "website": {}
   }
+ },
+ "Todis": {
+  "metodo": "todis",
+  "domini": [
+   "todis.it"
+  ],
+  "pagina": "https://www.todis.it/volantini-lazio/",
+  "link_volantino": "todis\\.it/volantini/[a-z-]+/$",
+  "luogo": "Lazio (edizione base)",
+  "massimo": 8,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Gulliver": {
+  "metodo": "smt-digitalflyer",
+  "domini": [
+   "supergulliver.it"
+  ],
+  "pagina": "https://www.supergulliver.it/punti-vendita/piemonte/gulliverpiu-alessandria-c-so-acqui-1",
+  "link_volantino": "promo\\.supergulliver\\.it/punti-vendita/[a-z0-9-]+/promozioni/[a-z0-9-]+/?$",
+  "luogo": "GulliverPiù Alessandria C.so Acqui",
+  "massimo": 3,
+  "modes": {
+   "website": {}
+  }
  }
 }

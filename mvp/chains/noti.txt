@@ -175,6 +175,7 @@ promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/sto
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-selex-dicembre
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/super-store-grandi-marche-ap0127
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/superstore-grandi-marche-dal-10-al-27-dicembre-26
+promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/p34
 resources.volantinopiu.it/flyer/2/9/3/8/6/d7edc4716ee20681bfde8876458d745a.pdf
 resources.volantinopiu.it/flyer/2/9/6/3/9/0b71835cd5cc7980101630f95bc08d90.pdf
 resources.volantinopiu.it/flyer/2/9/7/0/8/5d0365da0ad74ed34f10f8b212144e3c.pdf
@@ -224,6 +225,13 @@ titolo:anteprima nuovo volantino md dal 15 al 31 dicembre 2026
 titolo:volantino esselunga dal 14 al 31 dicembre 2026 anteprima e offerte
 titolo:volantino esselunga dal 30 novembre al 13 dicembre 2026 anteprima e offerte
 titolo:volantino lidl dal 17 al 27 dicembre 2026 anteprima e nuove offerte
+todis.it/volantini/abruzzo-marche-molise
+todis.it/volantini/campania-calabria
+todis.it/volantini/lazio
+todis.it/volantini/lazio-macelleria
+todis.it/volantini/lazio-macelleria-pescheria
+todis.it/volantini/puglia
+todis.it/volantini/sicilia
 unes.it/content/dam/unes/pdf/accessibility-statement-unes.pdf
 unes.it/content/unes/api/jcr:content.pdfproxy.pdf
 unes.it/it/volantino/63-milano
