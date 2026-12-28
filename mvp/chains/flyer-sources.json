@@ -492,5 +492,18 @@
   "modes": {
    "website": {}
   }
+ },
+ "Coop Lombardia": {
+  "metodo": "volantinopiu",
+  "domini": [
+   "coop.volantinopiu.com"
+  ],
+  "pagina": "https://negozi.volantinopiu.com/ccno-8001120020451.html?landing=coop",
+  "link_volantino": "volantinopiu\\.com/(?:volantino\\d+pv\\d+\\.html|redirect\\d+\\.html\\?id_pv=\\d+$)",
+  "luogo": "Milano via Arona (Superstore, pv93) e Novate Milanese (supermercati, pv100)",
+  "massimo": 4,
+  "modes": {
+   "website": {}
+  }
  }
 }
