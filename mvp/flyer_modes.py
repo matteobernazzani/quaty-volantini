@@ -1,6 +1,6 @@
 """Quaty – modalità con cui si trova il volantino di una catena (processo "Carica volantino" e Admin → Processi).
 
-  website   URL del supermercato: si cercano da soli i volantini in corso sul sito della catena
+  website   URL del negozio: si cercano da soli i volantini in corso sul sito della catena
   official  link diretto al volantino ufficiale sul sito della catena
   preview   anteprima su un sito come scontrinofelice.it
   pdf       PDF caricato dal dispositivo dall'Admin (sempre disponibile, ma solo a mano)
@@ -20,7 +20,7 @@ anteprime), con l'ultima riuscita e l'ultimo errore di ogni modalità e la modal
 import datetime, hashlib, json, pathlib, re, sys
 
 MODES = ["website", "official", "preview", "pdf"]        # dalla più sicura: prima le fonti della catena, poi l'anteprima
-LABELS = {"website": "URL supermercato", "official": "Volantino ufficiale", "preview": "Anteprima", "pdf": "PDF del volantino"}
+LABELS = {"website": "URL negozio", "official": "Volantino ufficiale", "preview": "Anteprima", "pdf": "PDF del volantino"}
 MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
 
