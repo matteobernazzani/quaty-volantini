@@ -204,7 +204,7 @@ def salva_pdf(b, cart):
 
 def da_volantinopiu(url, page, catena, conosciuti=None):
     """VolantinoPiù (es. ipercoop.volantinopiu.com/volantino30073pv9.html): il PDF è scritto nella pagina"""
-    m = re.search(r"""https?://resources\.volantinopiu\.it/flyer/[\d/]+/[0-9a-f]{16,}\.pdf[^"'\s<>]*""", page)
+    m = re.search(r"""https?://resources(?:piu)?\.volantinopiu\.it/flyer/[\d/]+/[0-9a-f]{16,}\.pdf[^"'\s<>]*""", page)
     if not m:
         return None
     pdf_url = html_unescape(m.group(0))
