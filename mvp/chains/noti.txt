@@ -71,6 +71,7 @@ ilgigante.net/volantini/dettaglio?flyer-id=1751767
 ilgigante.net/volantini/dettaglio?flyer-id=1767413
 ilgigante.net/volantini/dettaglio?flyer-id=1767415
 ilgigante.net/volantini/dettaglio?flyer-id=1778323
+ilgigante.net/volantini/dettaglio?flyer-id=1787691
 insmercato-cdn.it/insmercato/volantino/1/iruhjg/a
 insmercato-cdn.it/insmercato/volantino/25/ploqaw/a
 insmercato-cdn.it/insmercato/volantino/26/asdfgh/a
@@ -109,6 +110,7 @@ kimbino.it/basko/basko-volantino-idee-regalo-da-giovedi-26-11-2026-6175607
 kimbino.it/basko/basko-volantino-natale-da-martedi-17-11-2026-6175192
 kimbino.it/basko/basko-volantino-natale-iper-07-12-2026-9638137
 kimbino.it/basko/basko-volantino-natale-super-07-12-2026-9638135
+kimbino.it/basko/basko-volantino-super-offerte-27-12-2026-9639060
 kimbino.it/carrefour/carrefour-volantino-17-12-2026-9638628
 kimbino.it/carrefour/carrefour-volantino-iper-bianco-28-12-2026-9638875
 kimbino.it/carrefour/carrefour-volantino-iper-buone-feste-28-12-2026-9638876
@@ -133,6 +135,7 @@ kimbino.it/pam/pam-volantino-prossimita-02-01-2027-9638831
 kimbino.it/penny
 kimbino.it/penny/penny-volantino-02-11-2026-9638702
 kimbino.it/penny/penny-volantino-17-12-2026-9638662
+kimbino.it/penny/penny-volantino-29-12-2026-9639091
 kimbino.it/penny/penny-volantino-da-giovedi-03-12-2026-6175703
 kimbino.it/penny/penny-volantino-natale-da-lunedi-30-11-2026-6175702
 kimbino.it/sigma/sigma-volantino-17-12-2026-9638673
@@ -266,3 +269,5 @@ volantinopiu/volantino30073
 volantinopiu/volantino30074
 volantinopiu/volantino30075
 volantinopiu/volantino30187
+volantinopiu/volantino30252
+volantinopiu/volantino30295
