@@ -531,5 +531,44 @@
   "modes": {
    "website": {}
   }
+ },
+ "Decò": {
+  "metodo": "manuale",
+  "domini": [
+   "gruppoarena.it"
+  ],
+  "pagina": "https://supermercatideco.gruppoarena.it/volantini/",
+  "link_volantino": "wp-content/uploads/volantini/.+\\.pdf$",
+  "luogo": "Sicilia e Reggio Calabria",
+  "massimo": 2,
+  "modes": {
+   "website": {}
+  }
+ },
+ "MediaWorld": {
+  "metodo": "manuale",
+  "domini": [
+   "mediaworld.it"
+  ],
+  "pagina": "https://www.mediaworld.it/it/campaign/volantino",
+  "link_volantino": "strumenti\\.mediaworld\\.it/[a-z0-9-]+$",
+  "luogo": "Tutta Italia",
+  "massimo": 1,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Euronics": {
+  "metodo": "manuale",
+  "domini": [
+   "euronics.it"
+  ],
+  "pagina": "https://www.euronics.it/volantini",
+  "link_volantino": "euronics\\.it/volantino\\?.*flyerId=",
+  "luogo": "Volantini nazionali",
+  "massimo": 3,
+  "modes": {
+   "website": {}
+  }
  }
 }
