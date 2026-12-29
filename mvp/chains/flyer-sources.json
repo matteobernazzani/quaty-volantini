@@ -19,13 +19,7 @@
    "regex": "volantini/volantino\\.[a-z0-9-]+\\.\\d{4}\\.\\d+\\.([A-Za-z0-9]+)\\.ss\\.1\\.html",
    "url": "https://www.esselunga.it/cdn/volantini/promozioni-{0}/Zona1-SS-Vol1/files/assets/common/downloads/volantino_esselunga.pdf"
   },
-  "luogo": "Zona 1 (Lombardia, Parma, Piacenza, Tortona): pagina del negozio di Broni",
-  "video_preview": {
-   "canale": "https://www.youtube.com/@anteprima-volantino",
-   "pagina": "https://www.anteprimavolantino.it/esselunga/",
-   "link_volantino": "anteprimavolantino\\.it/\\d+/volantino-esselunga-[a-z0-9-]+/?$",
-   "metodo": "a mano (browser cloud)"
-  }
+  "luogo": "Zona 1 (Lombardia, Parma, Piacenza, Tortona): pagina del negozio di Broni"
  },
  "Lidl": {
   "metodo": "browser-luogo",

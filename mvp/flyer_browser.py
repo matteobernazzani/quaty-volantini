@@ -49,8 +49,8 @@ LUOGO_OK = ["button:has-text('Seleziona questo')", "button:has-text('Scegli')", 
             "button:has-text('Vai al volantino')", "button:has-text('Imposta')", "a:has-text('Sfoglia')"]
 
 
-# siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisione di Matteo del 22/12/2026)
-BLOCKED_SITES = ("confrontavolantini.com", "centrovolantini.it", "doveconviene.it", "shopfully.cloud")   # ShopFully: Termini 2.1, solo uso personale e non commerciale
+# siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisioni di Matteo del 22 e 29/12/2026)
+BLOCKED_SITES = ("confrontavolantini.com", "anteprimavolantino.it", "centrovolantini.it", "doveconviene.it", "shopfully.cloud")   # ShopFully: Termini 2.1, solo uso personale e non commerciale
 
 
 def blocked(u):
