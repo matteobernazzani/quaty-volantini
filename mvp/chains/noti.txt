@@ -3,6 +3,7 @@ anteprimavolantino.it/157134/volantino-esselunga-dal-2-gennaio-2027-in-anteprima
 arcaplanet.it/volantino-mese
 arcaplanet.it/volantino-mese?flyer-id=15893
 arcaplanet.it/volantino-mese?flyer-id=16152
+arcaplanet.it/volantino-mese?flyer-id=16279
 assets.leaflets.schwarz/leaflets/pdfs/01a0d36b-7444-7df3-b9e3-e615c0d480e8/fatti-numeri-e-storie-magazine-di-sostenibilita-00.pdf
 assets.leaflets.schwarz/leaflets/pdfs/01a1167f-c6c5-7c68-b036-12f09f99c956/mercatini-e-wellness-lidl-viaggi-00.pdf
 assets.leaflets.schwarz/leaflets/pdfs/01a163cc-7625-795a-9fc6-f99ed0d3d9d6/i-viaggi-del-mese-lidl-viaggi-00.pdf
@@ -24,6 +25,7 @@ carrefour.it/volantino/ipermercato-carrefour-iper-assago-viale-milano-fiori/0417
 carrefour.it/volantino/ipermercato-carrefour-iper-assago-viale-milano-fiori/0417/-volantino-ipermercato-carrefour-iper-assago-viale-milano-fiori-0417-speciale-cura-persona-carrefour-iper-57103-carrefour-iper/57103
 carrefour.it/volantino/ipermercato-carrefour-iper-assago-viale-milano-fiori/0417/-volantino-ipermercato-carrefour-iper-assago-viale-milano-fiori-0417-speciale-gelati-carrefour-iper-57130-carrefour-iper/57130
 cataloghi.iperal.it/books/catalogo-natale-2026
+cataloghi.iperal.it/books/expert-28-dicembre
 cataloghi.iperal.it/books/expert-sottoprezzo
 cataloghi.iperal.it/books/laprofumeria17_def
 cataloghi.iperal.it/books/laprofumeria18_def
@@ -60,6 +62,8 @@ esselunga.it/it-it/promozioni/volantini.html
 esselunga.it/it-it/promozioni/volantini/volantino-digitale.freschissimi.bro.9800.html
 esselunga.it/it-it/promozioni/volantini/volantino-digitale.sconto-piu-facile.bro.9600.html
 esselunga.it/it-it/promozioni/volantini/volantino-digitale.speciale-giocattoli.bro.9020.html
+euronics.it/volantino?flyerid=vol_101121_aeg_electrolux_1-31dic2026
+euronics.it/volantino?flyerid=vol_polaroid_100274_1-31dic2026
 euronics.it/volantino?flyerid=vol_speciale_ped_100304_3-31dic2026
 eurospin.it
 flyer.eurospin.com/files/11ffa1e2-f9d5-44f4-af74-c242bd21ded5/eit-damp.pdf
@@ -115,6 +119,7 @@ kimbino.it/basko/basko-volantino-natale-iper-07-12-2026-9638137
 kimbino.it/basko/basko-volantino-natale-super-07-12-2026-9638135
 kimbino.it/basko/basko-volantino-super-offerte-27-12-2026-9639060
 kimbino.it/carrefour/carrefour-volantino-17-12-2026-9638628
+kimbino.it/carrefour/carrefour-volantino-29-12-2026-9638887
 kimbino.it/carrefour/carrefour-volantino-iper-bianco-28-12-2026-9638875
 kimbino.it/carrefour/carrefour-volantino-iper-buone-feste-28-12-2026-9638876
 kimbino.it/carrefour/carrefour-volantino-iper-offerte-extra-21-12-2026-9638765
@@ -145,6 +150,7 @@ kimbino.it/sigma/sigma-volantino-17-12-2026-9638673
 kimbino.it/sigma/sigma-volantino-ok-17-12-2026-9638672
 kimbino.it/sigma/sigma-volantino-superstore-17-12-2026-9638671
 kimbino.it/tigros/tigros-volantino-10-12-2026-9638172
+kimbino.it/tigros/tigros-volantino-29-12-2026-9639112
 kimbino.it/tigros/tigros-volantino-natale-da-venerdi-27-11-2026-6175650
 kimbino.it/tigros/tigros-volantino-regali-25-11-2026-9638529
 kimbino.it/unes/unes-volantino-16-12-2026-9638670
