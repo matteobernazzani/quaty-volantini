@@ -570,5 +570,31 @@
   "modes": {
    "website": {}
   }
+ },
+ "Toys Center": {
+  "metodo": "manuale",
+  "domini": [
+   "toyscenter.it"
+  ],
+  "pagina": "https://catalogo.toyscenter.it/",
+  "link_volantino": "catalogo\\.toyscenter\\.it/[a-z0-9_-]+/page/",
+  "luogo": "Tutta Italia",
+  "massimo": 2,
+  "modes": {
+   "website": {}
+  }
+ },
+ "Prénatal": {
+  "metodo": "manuale",
+  "domini": [
+   "prenatal.com"
+  ],
+  "pagina": "https://www.prenatal.com/volantino/",
+  "link_volantino": "catalogo\\.prenatal\\.com/[a-z0-9_-]+/page/",
+  "luogo": "Tutta Italia",
+  "massimo": 2,
+  "modes": {
+   "website": {}
+  }
  }
 }
