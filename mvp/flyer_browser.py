@@ -291,6 +291,8 @@ def scarica(url, catena, massimo, luogo="", ignora_pdf=False):
     imgs, ordine, pdf, pdf_json = {}, [], {}, []
 
     def on_resp(r):
+        if "kimbicdn" in r.url and "177157" in r.url:
+            print("DIAG risposta", r.status, r.url)
         try:
             ct = (r.headers.get("content-type") or "").lower()
             if ignora_pdf and ("pdf" in ct or "json" in ct):  # es. Sigma: il PDF del sito è solo la copertina, valgono le pagine sfogliate
@@ -556,6 +558,17 @@ def da_kimbino(url, catena, conosciuti=None):
                 except Exception:
                     pass
         print("DIAG scelto", ident, "risposte 0x0", {k: sorted(v) for k, v in tutte.items()})
+        C = pg.content()
+        for k in [x.start() for x in re.finditer("177157", C)][:12]:
+            print("DIAG html", re.sub(r"\s+", " ", C[max(0, k - 330):k + 160]))
+        for k in [x.start() for x in re.finditer(r"pagina 2", C)][:3]:
+            print("DIAG pag2", re.sub(r"\s+", " ", C[max(0, k - 700):k + 200]))
+        for u in set(re.findall(r"https://[^\s\"'<>]+?/0x0/[^\s\"'<>]+", html_unescape(C))):
+            try:
+                r = ctx.request.get(u, timeout=60_000); print("DIAG get", u, r.status, r.headers.get("content-type"), len(r.body()), r.text()[:150] if not r.ok else "")
+            except Exception as e:
+                print("DIAG get", u, "eccezione", repr(e)[:300])
+        print("DIAG img dom", pg.evaluate("[...document.images].map(i=>[i.currentSrc||i.src,i.dataset.src||'',i.naturalWidth]).filter(x=>/thumbor|data/.test(x[0]+x[1])).slice(0,12)"))
         titolo, testo = pg.title(), pg.inner_text("body")
         br.close()
     cart = cartella(catena)
