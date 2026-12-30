@@ -497,12 +497,26 @@ def kimbino_interattivo(pg, url, catena):
     for k in nomi or [""]:
         pg.goto(url + (f"?category={k}" if k else ""), wait_until="domcontentloaded", timeout=90_000)
         time.sleep(3)
-        for _ in range(60):                                # le foto delle schede arrivano scorrendo
+        for _ in range(60):                                # le schede arrivano scorrendo
             pg.mouse.wheel(0, 900); time.sleep(0.3)
             if pg.evaluate("window.scrollY + window.innerHeight >= document.body.scrollHeight - 50"):
                 break
+        for _ in range(30):                                # "Carica altro": 17 schede alla volta
+            prima = pg.inner_text("body").count("€")
+            try:
+                pg.get_by_text("Carica altro", exact=True).first.click(timeout=2000)
+            except Exception:
+                break
+            for _ in range(10):
+                time.sleep(0.5)
+                if pg.inner_text("body").count("€") > prima:
+                    break
+            else:
+                break
         fine = pg.evaluate("""() => { const e = [...document.querySelectorAll('h2,h3,h4,div,p,span')].find(x => /^Potrebbero interessar/.test(x.textContent.trim()));
             return Math.round(e ? e.getBoundingClientRect().top + scrollY : document.body.scrollHeight) }""")
+        for y in range(0, int(fine), 900):                 # le foto si caricano quando entrano nello schermo
+            pg.evaluate(f"window.scrollTo(0, {y})"); time.sleep(0.3)
         pg.evaluate("window.scrollTo(0, 0)"); time.sleep(1)
         img = Image.open(io.BytesIO(pg.screenshot(full_page=True, timeout=60_000))).convert("RGB")
         foto.append(img.crop((0, 0, img.width, min(img.height, fine if fine > 600 else img.height))))
