@@ -530,6 +530,11 @@ def da_kimbino(url, catena, conosciuti=None):
         per_id = {}
         for i, n in rx.findall(html_unescape(pg.content())):
             per_id.setdefault(i, set()).add(int(n))
+        H = html_unescape(pg.content())
+        print("DIAG id url", m.group(1), "per_id", {k: sorted(v) for k, v in per_id.items()}, "titolo", pg.title(), pg.url)
+        for u in list(dict.fromkeys(re.findall(r"https?://[^\s\"'<>]+?/data/\d+/\d+/\d+\.\w+", H)))[:30]:
+            print("DIAG img", u)
+        i = H.find("leaflet"); print("DIAG testo", pg.inner_text("body")[:700].replace("\n", " / "))
         if not per_id:
             br.close(); return None
         ident = m.group(1) if len(per_id.get(m.group(1), ())) > 1 else max(per_id, key=lambda i: len(per_id[i]))
@@ -550,6 +555,7 @@ def da_kimbino(url, catena, conosciuti=None):
                         trovate[int(k.group(2))] = (u, r.body())
                 except Exception:
                     pass
+        print("DIAG scelto", ident, "risposte 0x0", {k: sorted(v) for k, v in tutte.items()})
         titolo, testo = pg.title(), pg.inner_text("body")
         br.close()
     cart = cartella(catena)
