@@ -98,6 +98,17 @@ def lavoro(n, nome, argomenti, limite):
     return ok
 
 
+def chiudi(link, esiti):
+    """rosso solo se non si è scaricato nessun volantino; se ne manca qualcuno resta verde, con un avviso per ogni link mancante"""
+    persi = [f"{x['chain']} {x['url'] or x['pdf']}".strip() for x, ok in zip(link, esiti) if not ok]
+    for p in persi:
+        print("::warning title=Volantino non scaricato::" + p.replace("%", "%25"), flush=True)
+    if persi and len(persi) == len(esiti):
+        sys.exit(f"Nessun volantino scaricato: {len(persi)} non riusciti su {len(esiti)}.")
+    if persi:
+        print(f"{len(persi)} scaricamenti non riusciti su {len(esiti)}: gli altri sono salvati.", flush=True)
+
+
 def main():
     if "--expiring" in sys.argv:
         print(", ".join(expiring()) or "Nessuna catena in scadenza."); return
@@ -127,8 +138,7 @@ def main():
                                             ["--url", x[1]["url"], "--pdf", x[1]["pdf"], "--chain", x[1]["chain"], "--max", str(x[1]["max"]),
                                              "--luogo", x[1]["place"], "--mode", x[1]["mode"]], 900), enumerate(link, len(catene))))
     shutil.rmtree(COPIE, ignore_errors=True)
-    if not all(esiti):
-        sys.exit(f"{esiti.count(False)} scaricamenti non riusciti su {len(esiti)} (gli altri vengono salvati lo stesso).")
+    chiudi(link, esiti)
 
 
 if __name__ == "__main__":
