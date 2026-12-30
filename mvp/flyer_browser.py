@@ -291,8 +291,6 @@ def scarica(url, catena, massimo, luogo="", ignora_pdf=False):
     imgs, ordine, pdf, pdf_json = {}, [], {}, []
 
     def on_resp(r):
-        if "kimbicdn" in r.url and "177157" in r.url:
-            print("DIAG risposta", r.status, r.url)
         try:
             ct = (r.headers.get("content-type") or "").lower()
             if ignora_pdf and ("pdf" in ct or "json" in ct):  # es. Sigma: il PDF del sito è solo la copertina, valgono le pagine sfogliate
@@ -490,6 +488,40 @@ def da_pdf_link(url, b, catena):
     return info
 
 
+def kimbino_interattivo(pg, url, catena):
+    """volantino interattivo di Kimbino (es. speciali Euronics): niente immagini delle pagine, le offerte sono schede nella pagina, divise in
+    ?category=pagina-N. Per ognuna si salvano il testo (testo.txt, "--- pagina N ---") e una schermata intera fino ai volantini consigliati."""
+    from PIL import Image
+    nomi = list(dict.fromkeys(re.findall(r"[?&]category=([\w-]+)", html_unescape(pg.content()))))
+    titolo, testi, foto = pg.title(), [], []
+    for k in nomi or [""]:
+        pg.goto(url + (f"?category={k}" if k else ""), wait_until="domcontentloaded", timeout=90_000)
+        time.sleep(3)
+        for _ in range(60):                                # le foto delle schede arrivano scorrendo
+            pg.mouse.wheel(0, 900); time.sleep(0.3)
+            if pg.evaluate("window.scrollY + window.innerHeight >= document.body.scrollHeight - 50"):
+                break
+        fine = pg.evaluate("""() => { const e = [...document.querySelectorAll('h2,h3,h4,div,p,span')].find(x => /^Potrebbero interessar/.test(x.textContent.trim()));
+            return Math.round(e ? e.getBoundingClientRect().top + scrollY : document.body.scrollHeight) }""")
+        pg.evaluate("window.scrollTo(0, 0)"); time.sleep(1)
+        img = Image.open(io.BytesIO(pg.screenshot(full_page=True, timeout=60_000))).convert("RGB")
+        foto.append(img.crop((0, 0, img.width, min(img.height, fine if fine > 600 else img.height))))
+        testi.append(pg.inner_text("body").split("Potrebbero interessar")[0])
+    if not any("€" in x for x in testi):
+        return None
+    cart = cartella(catena)
+    for n, img in enumerate(foto, 1):
+        img.save(cart / f"p{n:02d}.jpg", quality=88)
+    (cart / "testo.txt").write_text("\n".join(f"--- pagina {n} ---\n{x}" for n, x in enumerate(testi, 1))[:200_000] + "\n")
+    d = re.search(r"(\d{2})/(\d{2})/(\d{4}) - (\d{2})/(\d{2})/(\d{4})", testi[0])
+    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": None, "pages": len(foto),
+            "missing": [], "images": [], "recipe": "kimbino-interattivo",
+            "from": f"{d[3]}-{d[2]}-{d[1]}" if d else None, "to": f"{d[6]}-{d[5]}-{d[4]}" if d else None}
+    (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
+    print(f"{url}\n  → {cart}: Kimbino interattivo, {len(foto)} pagine, {sum(x.count('€') for x in testi)} prezzi")
+    return info
+
+
 def da_kimbino(url, catena, conosciuti=None):
     """kimbino.it/<catena>/<titolo>-6<id>/ (es. Penny): le pagine sono immagini …/data/<n>/<id>/<N>.jpg che si caricano scorrendo
     verso il basso. Si tengono solo quelle del volantino (id con più pagine): nella pagina ci sono anche volantini di altre catene (pubblicità).
@@ -528,15 +560,14 @@ def da_kimbino(url, catena, conosciuti=None):
                     el.click(timeout=2000); break
             except Exception:
                 pass
+        if "/interactive-promo/" in pg.content():
+            r = kimbino_interattivo(pg, url, catena)
+            if r:
+                br.close(); return r
         # l'id delle immagini non è sempre quello dell'indirizzo: è quello con più pagine (la pubblicità ha solo copertine)
         per_id = {}
         for i, n in rx.findall(html_unescape(pg.content())):
             per_id.setdefault(i, set()).add(int(n))
-        H = html_unescape(pg.content())
-        print("DIAG id url", m.group(1), "per_id", {k: sorted(v) for k, v in per_id.items()}, "titolo", pg.title(), pg.url)
-        for u in list(dict.fromkeys(re.findall(r"https?://[^\s\"'<>]+?/data/\d+/\d+/\d+\.\w+", H)))[:30]:
-            print("DIAG img", u)
-        i = H.find("leaflet"); print("DIAG testo", pg.inner_text("body")[:700].replace("\n", " / "))
         if not per_id:
             br.close(); return None
         ident = m.group(1) if len(per_id.get(m.group(1), ())) > 1 else max(per_id, key=lambda i: len(per_id[i]))
@@ -557,18 +588,6 @@ def da_kimbino(url, catena, conosciuti=None):
                         trovate[int(k.group(2))] = (u, r.body())
                 except Exception:
                     pass
-        print("DIAG scelto", ident, "risposte 0x0", {k: sorted(v) for k, v in tutte.items()})
-        C = pg.content()
-        for k in [x.start() for x in re.finditer("177157", C)][:12]:
-            print("DIAG html", re.sub(r"\s+", " ", C[max(0, k - 330):k + 160]))
-        for k in [x.start() for x in re.finditer(r"pagina 2", C)][:3]:
-            print("DIAG pag2", re.sub(r"\s+", " ", C[max(0, k - 700):k + 200]))
-        for u in set(re.findall(r"https://[^\s\"'<>]+?/0x0/[^\s\"'<>]+", html_unescape(C))):
-            try:
-                r = ctx.request.get(u, timeout=60_000); print("DIAG get", u, r.status, r.headers.get("content-type"), len(r.body()), r.text()[:150] if not r.ok else "")
-            except Exception as e:
-                print("DIAG get", u, "eccezione", repr(e)[:300])
-        print("DIAG img dom", pg.evaluate("[...document.images].map(i=>[i.currentSrc||i.src,i.dataset.src||'',i.naturalWidth]).filter(x=>/thumbor|data/.test(x[0]+x[1])).slice(0,12)"))
         titolo, testo = pg.title(), pg.inner_text("body")
         br.close()
     cart = cartella(catena)
