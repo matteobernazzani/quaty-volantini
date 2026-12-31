@@ -1,0 +1,40 @@
+# Riquadri delle offerte ("Vedi nel volantino") dal ramo temporaneo "crops" a Cloudflare R2. Solo avvio manuale: lo lancia
+# mvp/crops_to_r2.py del repository privato, oppure a mano da Actions → Riquadri su R2 → Run workflow.
+name: Riquadri su R2
+run-name: "Riquadri su R2 · ${{ inputs.id || 'avvio a mano' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Lasciare vuoto (lo usa Claude per ritrovare l'esecuzione)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crops-to-r2
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Riquadri da caricare
+        run: |
+          git fetch -q --depth=1 origin crops || { echo "::error::Niente da caricare: il ramo crops non c'è"; exit 1; }
+          git rev-parse FETCH_HEAD > "$RUNNER_TEMP/sha"
+          mkdir "$RUNNER_TEMP/crops" && git archive FETCH_HEAD | tar x -C "$RUNNER_TEMP/crops"
+          pip install -q --break-system-packages boto3
+      - name: Carica su R2 e controlla
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_IMAGES_ACCESS_KEY_ID: ${{ secrets.R2_IMAGES_ACCESS_KEY_ID }}
+          R2_IMAGES_SECRET_ACCESS_KEY: ${{ secrets.R2_IMAGES_SECRET_ACCESS_KEY }}
+        run: python3 -u mvp/crops_upload.py "$RUNNER_TEMP/crops"
+      - name: Toglie il ramo temporaneo
+        run: git push -q --force-with-lease="crops:$(cat "$RUNNER_TEMP/sha")" origin :crops || echo "Ramo crops cambiato nel frattempo, lo lascio"
