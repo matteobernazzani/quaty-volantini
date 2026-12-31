@@ -110,6 +110,7 @@ journalextra.dm-drogeriemarkt.it/jex_dicembre_2_24-11_ita_
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-albano-laziale-19-12-2026-9638749
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-cesar-vol-18-21-12-2026-9638760
 kimbino.it/acqua-e-sapone/acqua-e-sapone-volantino-roma-19-12-2026-9638646
+kimbino.it/aldi/aldi-volantino-04-01-2027-9639097
 kimbino.it/aldi/aldi-volantino-28-12-2026-9638807
 kimbino.it/basko/basko-volantino-27-12-2026-9638892
 kimbino.it/basko/basko-volantino-aspettando-il-natale-da-martedi-10-11-2026-6174227
@@ -183,6 +184,8 @@ promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/sto
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-selex-dicembre
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/super-store-grandi-marche-ap0127
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/superstore-grandi-marche-dal-10-al-27-dicembre-26
+promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/catalogo-natale-2026
+promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/gulli-dicembre-2026
 promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/p34
 resources.volantinopiu.it/flyer/2/9/3/8/6/d7edc4716ee20681bfde8876458d745a.pdf
 resources.volantinopiu.it/flyer/2/9/6/3/9/0b71835cd5cc7980101630f95bc08d90.pdf

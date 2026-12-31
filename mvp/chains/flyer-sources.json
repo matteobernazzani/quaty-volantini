@@ -552,19 +552,6 @@
    "website": {}
   }
  },
- "Euronics": {
-  "metodo": "manuale",
-  "domini": [
-   "euronics.it"
-  ],
-  "pagina": "https://www.euronics.it/volantini",
-  "link_volantino": "euronics\\.it/volantino\\?.*flyerId=",
-  "luogo": "Volantini nazionali",
-  "massimo": 3,
-  "modes": {
-   "website": {}
-  }
- },
  "Toys Center": {
   "metodo": "manuale",
   "domini": [
@@ -587,6 +574,19 @@
   "link_volantino": "catalogo\\.prenatal\\.com/[a-z0-9_-]+/page/",
   "luogo": "Tutta Italia",
   "massimo": 2,
+  "modes": {
+   "website": {}
+  }
+ },
+ "IKEA": {
+  "metodo": "manuale",
+  "domini": [
+   "ikea.com"
+  ],
+  "pagina": "https://www.ikea.com/it/it/offers/family-offers/",
+  "link_volantino": "ikea\\.com/it/it/offers/family-offers/",
+  "luogo": "Tutta Italia",
+  "massimo": 1,
   "modes": {
    "website": {}
   }

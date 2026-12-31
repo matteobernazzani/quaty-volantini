@@ -49,8 +49,9 @@ LUOGO_OK = ["button:has-text('Seleziona questo')", "button:has-text('Scegli')", 
             "button:has-text('Vai al volantino')", "button:has-text('Imposta')", "a:has-text('Sfoglia')"]
 
 
-# siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisioni di Matteo del 22 e 29/12/2026)
-BLOCKED_SITES = ("confrontavolantini.com", "anteprimavolantino.it", "centrovolantini.it", "doveconviene.it", "shopfully.cloud")   # ShopFully: Termini 2.1, solo uso personale e non commerciale
+# siti da cui non si scarica nulla: i loro Termini vietano la copia automatica (decisioni di Matteo del 22, 29 e 30/12/2026)
+BLOCKED_SITES = ("confrontavolantini.com", "anteprimavolantino.it", "centrovolantini.it", "doveconviene.it", "shopfully.cloud",
+                 "euronics.it", "unieuro.it", "leroymerlin.it")   # ShopFully: Termini 2.1, solo uso personale e non commerciale
 
 
 def blocked(u):
@@ -488,6 +489,54 @@ def da_pdf_link(url, b, catena):
     return info
 
 
+def kimbino_interattivo(pg, url, catena):
+    """volantino interattivo di Kimbino (es. speciali Euronics): niente immagini delle pagine, le offerte sono schede nella pagina, divise in
+    ?category=pagina-N. Per ognuna si salvano il testo (testo.txt, "--- pagina N ---") e una schermata intera fino ai volantini consigliati."""
+    from PIL import Image
+    nomi = list(dict.fromkeys(re.findall(r"[?&]category=([\w-]+)", html_unescape(pg.content()))))
+    titolo, testi, foto = pg.title(), [], []
+    for k in nomi or [""]:
+        pg.goto(url + (f"?category={k}" if k else ""), wait_until="domcontentloaded", timeout=90_000)
+        time.sleep(3)
+        for _ in range(60):                                # le schede arrivano scorrendo
+            pg.mouse.wheel(0, 900); time.sleep(0.3)
+            if pg.evaluate("window.scrollY + window.innerHeight >= document.body.scrollHeight - 50"):
+                break
+        for _ in range(30):                                # "Carica altro": 17 schede alla volta
+            prima = pg.inner_text("body").count("€")
+            try:
+                pg.get_by_text("Carica altro", exact=True).first.click(timeout=2000)
+            except Exception:
+                break
+            for _ in range(10):
+                time.sleep(0.5)
+                if pg.inner_text("body").count("€") > prima:
+                    break
+            else:
+                break
+        fine = pg.evaluate("""() => { const e = [...document.querySelectorAll('h2,h3,h4,div,p,span')].find(x => /^Potrebbero interessar/.test(x.textContent.trim()));
+            return Math.round(e ? e.getBoundingClientRect().top + scrollY : document.body.scrollHeight) }""")
+        for y in range(0, int(fine), 900):                 # le foto si caricano quando entrano nello schermo
+            pg.evaluate(f"window.scrollTo(0, {y})"); time.sleep(0.3)
+        pg.evaluate("window.scrollTo(0, 0)"); time.sleep(1)
+        img = Image.open(io.BytesIO(pg.screenshot(full_page=True, timeout=60_000))).convert("RGB")
+        foto.append(img.crop((0, 0, img.width, min(img.height, fine if fine > 600 else img.height))))
+        testi.append(pg.inner_text("body").split("Potrebbero interessar")[0])
+    if not any("€" in x for x in testi):
+        return None
+    cart = cartella(catena)
+    for n, img in enumerate(foto, 1):
+        img.save(cart / f"p{n:02d}.jpg", quality=88)
+    (cart / "testo.txt").write_text("\n".join(f"--- pagina {n} ---\n{x}" for n, x in enumerate(testi, 1))[:200_000] + "\n")
+    d = re.search(r"(\d{2})/(\d{2})/(\d{4}) - (\d{2})/(\d{2})/(\d{4})", testi[0])
+    info = {"url": url, "title": titolo, "chain": catena, "downloaded": date.today().isoformat(), "downloaded_at": now_utc(), "pdf": None, "pages": len(foto),
+            "missing": [], "images": [], "recipe": "kimbino-interattivo",
+            "from": f"{d[3]}-{d[2]}-{d[1]}" if d else None, "to": f"{d[6]}-{d[5]}-{d[4]}" if d else None}
+    (cart / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n")
+    print(f"{url}\n  → {cart}: Kimbino interattivo, {len(foto)} pagine, {sum(x.count('€') for x in testi)} prezzi")
+    return info
+
+
 def da_kimbino(url, catena, conosciuti=None):
     """kimbino.it/<catena>/<titolo>-6<id>/ (es. Penny): le pagine sono immagini …/data/<n>/<id>/<N>.jpg che si caricano scorrendo
     verso il basso. Si tengono solo quelle del volantino (id con più pagine): nella pagina ci sono anche volantini di altre catene (pubblicità).
@@ -526,6 +575,10 @@ def da_kimbino(url, catena, conosciuti=None):
                     el.click(timeout=2000); break
             except Exception:
                 pass
+        if "/interactive-promo/" in pg.content():
+            r = kimbino_interattivo(pg, url, catena)
+            if r:
+                br.close(); return r
         # l'id delle immagini non è sempre quello dell'indirizzo: è quello con più pagine (la pubblicità ha solo copertine)
         per_id = {}
         for i, n in rx.findall(html_unescape(pg.content())):
