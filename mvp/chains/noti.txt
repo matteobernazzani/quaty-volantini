@@ -186,6 +186,7 @@ promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/sup
 promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/superstore-grandi-marche-dal-10-al-27-dicembre-26
 promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/catalogo-natale-2026
 promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/gulli-dicembre-2026
+promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/gulli-gennaio-2027
 promo.supergulliver.it/punti-vendita/gulliverpiu-alessandria-c-so-acqui-1/promozioni/p34
 resources.volantinopiu.it/flyer/2/9/3/8/6/d7edc4716ee20681bfde8876458d745a.pdf
 resources.volantinopiu.it/flyer/2/9/6/3/9/0b71835cd5cc7980101630f95bc08d90.pdf
