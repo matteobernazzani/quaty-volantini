@@ -11,6 +11,8 @@ assets.leaflets.schwarz/leaflets/pdfs/01a1a080-bbdb-72b4-a747-00659e616a2a/ispir
 assets.leaflets.schwarz/leaflets/pdfs/01a259e4-1384-77f7-8865-09893a52a2dc/offerte-valide-dal-10-12-al-16-12-volantino-settimanale-00.pdf
 assets.leaflets.schwarz/leaflets/pdfs/01a26587-ce00-7073-b860-459e7eb4af7d/offerte-valide-dal-17-12-al-27-12-volantino-settimanale-00.pdf
 basko.it/volantino-offerte/403
+bennet-cdn.thron.com/static/d5xoda_3-v27004-c_catalogo_34smv1.pdf
+bennet-cdn.thron.com/static/wjdq5o_2-v27002-p_lombardia_l242j1.pdf
 carrefour.it
 carrefour.it/volantino/ipermercato-carrefour-iper-assago-viale-milano-fiori/0417
 carrefour.it/volantino/ipermercato-carrefour-iper-assago-viale-milano-fiori/0417/-volantino-ipermercato-carrefour-iper-assago-viale-milano-fiori-0417-catalogo-addobbo-carrefour-iper-57061-carrefour-iper/57061
@@ -131,9 +133,12 @@ kimbino.it/conad/conad-volantino-10-12-2026-9637964
 kimbino.it/conad/conad-volantino-29-12-2026-9638851
 kimbino.it/conad/conad-volantino-city-lazio-10-12-2026-9637965
 kimbino.it/conad/conad-volantino-city-lazio-29-12-2026-9638834
+kimbino.it/conad/conad-volantino-city-lazio-freschi-di-convenienza-07-01-2027-9639183
 kimbino.it/conad/conad-volantino-perche-conviene-lazio-14-12-2026-9638532
 kimbino.it/conad/conad-volantino-superstore-lazio-10-12-2026-9638382
 kimbino.it/conad/conad-volantino-tuday-lazio-14-12-2026-9638653
+kimbino.it/coop/coop-volantino-02-01-2027-9639200
+kimbino.it/coop/coop-volantino-lombardia-02-01-2027-9639199
 kimbino.it/eurospin/eurospin-volantino-04-01-2027-9638750
 kimbino.it/ipercoop/ipercoop-volantino-17-12-2026-9638675
 kimbino.it/ipercoop/ipercoop-volantino-expert-11-12-2026-9638343
