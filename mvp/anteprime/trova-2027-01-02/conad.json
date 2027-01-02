@@ -1,0 +1,37 @@
+{
+ "catena": "Conad",
+ "data": "2027-01-02",
+ "secondi": 0,
+ "modo": "da kimbino.it, sito ufficiale non utilizzabile",
+ "mode": "official",
+ "error": "",
+ "alternatives": [
+  "website",
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548",
+  "https://www.kimbino.it/conad/conad-volantino-superstore-lazio-28-12-2026-9639117/",
+  "https://www.kimbino.it/conad/conad-volantino-tuday-lazio-28-12-2026-9639118/",
+  "https://www.kimbino.it/conad/conad-volantino-grande-concorso-riparti-02-01-2027-9639170/",
+  "https://www.kimbino.it/conad/conad-volantino-mi-premio-lazio-02-01-2027-9638893/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/conad/conad-volantino-superstore-lazio-28-12-2026-9639117/",
+  "https://www.kimbino.it/conad/conad-volantino-tuday-lazio-28-12-2026-9639118/",
+  "https://www.kimbino.it/conad/conad-volantino-grande-concorso-riparti-02-01-2027-9639170/",
+  "https://www.kimbino.it/conad/conad-volantino-mi-premio-lazio-02-01-2027-9638893/"
+ ],
+ "gia_noti": [
+  "https://www.conad.it/volantini/26-conad-conad-lombardia-11-12-2026-27-12-2026?anacanId=006548"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/conad/conad-volantino-superstore-lazio-28-12-2026-9639117/",
+  "https://www.kimbino.it/conad/conad-volantino-tuday-lazio-28-12-2026-9639118/",
+  "https://www.kimbino.it/conad/conad-volantino-grande-concorso-riparti-02-01-2027-9639170/",
+  "https://www.kimbino.it/conad/conad-volantino-mi-premio-lazio-02-01-2027-9638893/"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "catena": "MD",
+ "data": "2026-12-29",
+ "secondi": 4,
+ "modo": "link diretto",
+ "mode": "official",
+ "error": "",
+ "alternatives": [
+  "preview",
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.mdspa.it/cdn/upload/presente/volantini/sud-macel-gastro/volantino.pdf",
+  "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-md/"
+ ],
+ "nuovi": [
+  "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-md/"
+ ],
+ "gia_noti": [
+  "https://www.mdspa.it/cdn/upload/presente/volantini/sud-macel-gastro/volantino.pdf"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-md/"
+ ]
+}

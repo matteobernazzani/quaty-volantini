@@ -1,0 +1,35 @@
+{
+ "catena": "Coop Lombardia",
+ "data": "2027-01-02",
+ "secondi": 0,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.kimbino.it/coop/coop-volantino-02-01-2027-9639200/",
+  "https://www.kimbino.it/coop/coop-volantino-21-12-2026-9638793/",
+  "https://www.kimbino.it/coop/coop-volantino-lombardia-02-01-2027-9639199/",
+  "https://www.kimbino.it/coop/coop-volantino-lombardia-21-12-2026-9638794/",
+  "https://www.kimbino.it/coop/coop-volantino-superstore-21-12-2026-9638795/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/coop/coop-volantino-21-12-2026-9638793/",
+  "https://www.kimbino.it/coop/coop-volantino-lombardia-21-12-2026-9638794/",
+  "https://www.kimbino.it/coop/coop-volantino-superstore-21-12-2026-9638795/"
+ ],
+ "gia_noti": [
+  "https://www.kimbino.it/coop/coop-volantino-02-01-2027-9639200/",
+  "https://www.kimbino.it/coop/coop-volantino-lombardia-02-01-2027-9639199/"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/coop/coop-volantino-21-12-2026-9638793/",
+  "https://www.kimbino.it/coop/coop-volantino-lombardia-21-12-2026-9638794/",
+  "https://www.kimbino.it/coop/coop-volantino-superstore-21-12-2026-9638795/"
+ ]
+}

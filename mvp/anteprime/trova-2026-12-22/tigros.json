@@ -1,0 +1,30 @@
+{
+ "catena": "Tigros",
+ "data": "2026-12-22",
+ "secondi": 1,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.kimbino.it/tigros/tigros-volantino-10-12-2026-9638172/",
+  "https://www.kimbino.it/tigros/tigros-volantino-natale-da-venerdi-27-11-2026-6175650/",
+  "https://www.kimbino.it/tigros/tigros-volantino-regali-25-11-2026-9638529/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/tigros/tigros-volantino-natale-da-venerdi-27-11-2026-6175650/",
+  "https://www.kimbino.it/tigros/tigros-volantino-regali-25-11-2026-9638529/"
+ ],
+ "gia_noti": [
+  "https://www.kimbino.it/tigros/tigros-volantino-10-12-2026-9638172/"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/tigros/tigros-volantino-natale-da-venerdi-27-11-2026-6175650/",
+  "https://www.kimbino.it/tigros/tigros-volantino-regali-25-11-2026-9638529/"
+ ]
+}

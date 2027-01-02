@@ -1,0 +1,11 @@
+{
+ "url": "https://strapi.crai.it/uploads/AP_29_CUOR_DI_CRAI_DNO_03b8cdd323.pdf",
+ "chain": "CRAI",
+ "downloaded": "2027-01-02",
+ "downloaded_at": "2027-01-02T07:21:45+00:00",
+ "pdf": "https://strapi.crai.it/uploads/AP_29_CUOR_DI_CRAI_DNO_03b8cdd323.pdf",
+ "pages": 4,
+ "text_chars": 68,
+ "sha1": "03feaa31c3920c3caca4ddc2c8cff50e6044fc40",
+ "recipe": "pdf"
+}

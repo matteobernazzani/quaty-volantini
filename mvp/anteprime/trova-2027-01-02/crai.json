@@ -1,0 +1,22 @@
+{
+ "catena": "CRAI",
+ "data": "2027-01-02",
+ "secondi": 1,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://strapi.crai.it/uploads/AP_29_CUOR_DI_CRAI_DNO_03b8cdd323.pdf"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://strapi.crai.it/uploads/AP_29_CUOR_DI_CRAI_DNO_03b8cdd323.pdf"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

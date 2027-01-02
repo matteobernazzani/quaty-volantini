@@ -1,0 +1,33 @@
+{
+ "catena": "Ipercoop",
+ "data": "2027-01-02",
+ "secondi": 0,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-21-12-2026-9638796/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-expert-28-12-2026-9639076/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-feste-si-va-in-scena-da-giovedi-03-12-2026-6175984/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-fiera-del-bianco-27-12-2026-9638902/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-21-12-2026-9638796/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-expert-28-12-2026-9639076/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-feste-si-va-in-scena-da-giovedi-03-12-2026-6175984/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-fiera-del-bianco-27-12-2026-9638902/"
+ ],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-21-12-2026-9638796/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-expert-28-12-2026-9639076/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-feste-si-va-in-scena-da-giovedi-03-12-2026-6175984/",
+  "https://www.kimbino.it/ipercoop/ipercoop-volantino-fiera-del-bianco-27-12-2026-9638902/"
+ ]
+}

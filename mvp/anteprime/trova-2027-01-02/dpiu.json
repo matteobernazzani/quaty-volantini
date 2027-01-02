@@ -1,0 +1,18 @@
+{
+ "catena": "DPiù",
+ "data": "2027-01-02",
+ "secondi": 7,
+ "modo": "con browser",
+ "mode": "website",
+ "error": "nessun volantino trovato",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [],
+ "nuovi": [],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

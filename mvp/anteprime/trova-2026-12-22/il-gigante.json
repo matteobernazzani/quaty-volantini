@@ -1,0 +1,26 @@
+{
+ "catena": "Il Gigante",
+ "data": "2026-12-22",
+ "secondi": 3,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://ilgigante.net/volantini/dettaglio?flyer-id=1751765&punto=5",
+  "https://ilgigante.net/volantini/dettaglio?flyer-id=1751767&punto=5",
+  "https://ilgigante.net/volantini/dettaglio?flyer-id=1778323&punto=5"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://ilgigante.net/volantini/dettaglio?flyer-id=1751765&punto=5",
+  "https://ilgigante.net/volantini/dettaglio?flyer-id=1751767&punto=5",
+  "https://ilgigante.net/volantini/dettaglio?flyer-id=1778323&punto=5"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

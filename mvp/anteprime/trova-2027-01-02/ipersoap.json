@@ -1,0 +1,24 @@
+{
+ "catena": "IperSoap",
+ "data": "2027-01-02",
+ "secondi": 1,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.ipersoap.com/wp-content/uploads/2026/11/CATALOGO-NATALE-2026-HQ.pdf",
+  "https://www.ipersoap.com/wp-content/uploads/2026/12/Volantino-PiuMe-valido-dal-4-al-24-gennaoio-2027.pdf"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://www.ipersoap.com/wp-content/uploads/2026/11/CATALOGO-NATALE-2026-HQ.pdf",
+  "https://www.ipersoap.com/wp-content/uploads/2026/12/Volantino-PiuMe-valido-dal-4-al-24-gennaoio-2027.pdf"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

@@ -1,0 +1,37 @@
+{
+ "catena": "Famila",
+ "data": "2026-12-27",
+ "secondi": 8,
+ "modo": "con browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/sconto-10-immediato-su-tutta-la-spesa-20",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-buon-anno-conveninexza",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-natale",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-sapori-regionali-5",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/super-store-grandi-marche-ap0127",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/superstore-grandi-marche-dal-10-al-27-dicembre-26"
+ ],
+ "nuovi": [
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/sconto-10-immediato-su-tutta-la-spesa-20",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-buon-anno-conveninexza",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/super-store-grandi-marche-ap0127"
+ ],
+ "gia_noti": [
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-natale",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-sapori-regionali-5",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/superstore-grandi-marche-dal-10-al-27-dicembre-26"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/sconto-10-immediato-su-tutta-la-spesa-20",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/store-buon-anno-conveninexza",
+  "https://promo.famila.it/nord/punti-vendita/famila-superstore-san-giuliano/promozioni/super-store-grandi-marche-ap0127"
+ ]
+}

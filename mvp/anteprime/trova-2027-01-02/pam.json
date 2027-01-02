@@ -1,0 +1,40 @@
+{
+ "catena": "PAM",
+ "data": "2027-01-02",
+ "secondi": 1,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://pam.volantinopiu.com/volantino2970800.html",
+  "https://pam.volantinopiu.com/volantino3034900.html",
+  "https://pam.volantinopiu.com/volantino3035000.html",
+  "https://pam.volantinopiu.com/volantino3035100.html",
+  "https://pam.volantinopiu.com/volantino3042900.html",
+  "https://pam.volantinopiu.com/volantino3043000.html"
+ ],
+ "nuovi": [
+  "https://pam.volantinopiu.com/volantino3034900.html",
+  "https://pam.volantinopiu.com/volantino3035000.html",
+  "https://pam.volantinopiu.com/volantino3035100.html",
+  "https://pam.volantinopiu.com/volantino3042900.html",
+  "https://pam.volantinopiu.com/volantino3043000.html"
+ ],
+ "gia_noti": [
+  "https://pam.volantinopiu.com/volantino2970800.html"
+ ],
+ "scaricati": [],
+ "rimandati": [
+  "https://pam.volantinopiu.com/volantino3043000.html"
+ ],
+ "errori": [],
+ "da_scaricare": [
+  "https://pam.volantinopiu.com/volantino3034900.html",
+  "https://pam.volantinopiu.com/volantino3035000.html",
+  "https://pam.volantinopiu.com/volantino3035100.html",
+  "https://pam.volantinopiu.com/volantino3042900.html"
+ ]
+}

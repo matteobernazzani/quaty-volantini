@@ -1,0 +1,43 @@
+{
+ "catena": "Euronics",
+ "data": "2026-12-29",
+ "secondi": 7,
+ "modo": "con browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.euronics.it/volantino?flyerId=cover_speciale_imetec_21dic-9gen2027&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_101121_aeg_electrolux_1-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_polaroid_100274_1-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_100956_delonghi_25ott-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_braun_100605_16-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_ped_100304_3-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_samsung_101229_23-31dic2026&amp;content=fullWidth\\"
+ ],
+ "nuovi": [
+  "https://www.euronics.it/volantino?flyerId=cover_speciale_imetec_21dic-9gen2027&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_101121_aeg_electrolux_1-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_polaroid_100274_1-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_100956_delonghi_25ott-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_braun_100605_16-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_samsung_101229_23-31dic2026&amp;content=fullWidth\\"
+ ],
+ "gia_noti": [
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_ped_100304_3-31dic2026&amp;content=fullWidth\\"
+ ],
+ "scaricati": [],
+ "rimandati": [
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_100956_delonghi_25ott-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_braun_100605_16-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_speciale_samsung_101229_23-31dic2026&amp;content=fullWidth\\"
+ ],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.euronics.it/volantino?flyerId=cover_speciale_imetec_21dic-9gen2027&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_101121_aeg_electrolux_1-31dic2026&amp;content=fullWidth\\",
+  "https://www.euronics.it/volantino?flyerId=vol_polaroid_100274_1-31dic2026&amp;content=fullWidth\\"
+ ]
+}

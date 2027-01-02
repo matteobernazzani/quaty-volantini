@@ -1,0 +1,14 @@
+{
+ "url": "https://volantino.tigota.it/volantino/files/Da1a12.pdf",
+ "title": "Volantino Tigotà 2027",
+ "chain": "Tigotà",
+ "downloaded": "2027-01-01",
+ "downloaded_at": "2027-01-01T04:38:01+00:00",
+ "pdf": null,
+ "pages": 1,
+ "missing": 0,
+ "images": [
+  "https://volantino.tigota.it/volantino/files/page/1.jpg"
+ ],
+ "recipe": "immagini"
+}

@@ -1,0 +1,11 @@
+{
+ "url": "https://bennet-cdn.thron.com/static/WJDQ5O_2-V27002-P_Lombardia_L242J1.pdf?xseo=&response-content-disposition=inline%3Bfilename%3D%22volantino.pdf%22",
+ "chain": "Bennet",
+ "downloaded": "2027-01-02",
+ "downloaded_at": "2027-01-02T07:46:23+00:00",
+ "pdf": "https://bennet-cdn.thron.com/static/WJDQ5O_2-V27002-P_Lombardia_L242J1.pdf?xseo=&response-content-disposition=inline%3Bfilename%3D%22volantino.pdf%22",
+ "pages": 31,
+ "text_chars": 35391,
+ "sha1": "12beea2299743e8dbbb065490c2597037ee55511",
+ "recipe": "pdf"
+}

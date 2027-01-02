@@ -1,0 +1,28 @@
+{
+ "catena": "IKEA",
+ "data": "2027-01-02",
+ "secondi": 0,
+ "modo": "anteprima",
+ "mode": "preview",
+ "error": "",
+ "alternatives": [
+  "website",
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.kimbino.it/ikea/volantino-ikea-family-02-01-2027-9639197/",
+  "https://www.kimbino.it/ikea/volantino-ikea-offerte-a-tempo-limitato-02-01-2027-9639122/"
+ ],
+ "nuovi": [
+  "https://www.kimbino.it/ikea/volantino-ikea-family-02-01-2027-9639197/",
+  "https://www.kimbino.it/ikea/volantino-ikea-offerte-a-tempo-limitato-02-01-2027-9639122/"
+ ],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.kimbino.it/ikea/volantino-ikea-family-02-01-2027-9639197/",
+  "https://www.kimbino.it/ikea/volantino-ikea-offerte-a-tempo-limitato-02-01-2027-9639122/"
+ ]
+}

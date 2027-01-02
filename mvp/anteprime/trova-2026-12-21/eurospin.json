@@ -1,0 +1,29 @@
+{
+ "catena": "Eurospin",
+ "data": "2026-12-21",
+ "secondi": 10,
+ "modo": "con browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "official",
+  "preview",
+  "pdf"
+ ],
+ "trovati": [
+  "https://flyer.eurospin.com/it-it/punti-vendita/eurospin-italia/promozioni/p29-2026-sapori-in-festa-natale",
+  "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-eurospin/"
+ ],
+ "nuovi": [
+  "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-eurospin/"
+ ],
+ "gia_noti": [
+  "https://flyer.eurospin.com/it-it/punti-vendita/eurospin-italia/promozioni/p29-2026-sapori-in-festa-natale"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": [
+  "https://www.scontrinofelice.it/volantini/anteprima-nuovo-volantino-eurospin/"
+ ]
+}

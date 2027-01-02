@@ -1,0 +1,19 @@
+{
+ "catena": "Esselunga",
+ "data": "2026-12-22",
+ "secondi": 214,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "la pagina non si apre: Page.goto: Timeout 90000ms exceeded.",
+ "alternatives": [
+  "preview",
+  "pdf"
+ ],
+ "trovati": [],
+ "nuovi": [],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

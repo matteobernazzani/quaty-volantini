@@ -1,0 +1,18 @@
+{
+ "catena": "IperSoap",
+ "data": "2027-01-01",
+ "secondi": 2,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "la pagina non si apre: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.ipersoap.com/volantino-ipersoap/",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [],
+ "nuovi": [],
+ "gia_noti": [],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

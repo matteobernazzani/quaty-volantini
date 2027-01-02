@@ -1,0 +1,24 @@
+{
+ "catena": "IN's",
+ "data": "2027-01-02",
+ "secondi": 8,
+ "modo": "con browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://insmercato-cdn.it/insmercato/volantino/1/iruhjg/A/",
+  "https://insmercato-cdn.it/insmercato/volantino/26/asdfgh/A/"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://insmercato-cdn.it/insmercato/volantino/1/iruhjg/A/",
+  "https://insmercato-cdn.it/insmercato/volantino/26/asdfgh/A/"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

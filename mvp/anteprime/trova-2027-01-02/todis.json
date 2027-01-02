@@ -1,0 +1,24 @@
+{
+ "catena": "Todis",
+ "data": "2027-01-02",
+ "secondi": 2,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://www.todis.it/volantini/bassi-e-bloccati-lazio-campania-calabria-umbria-toscana/",
+  "https://www.todis.it/volantini/lazio/"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://www.todis.it/volantini/bassi-e-bloccati-lazio-campania-calabria-umbria-toscana/",
+  "https://www.todis.it/volantini/lazio/"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}

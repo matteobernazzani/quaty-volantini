@@ -1,0 +1,11 @@
+{
+ "url": "https://bennet-cdn.thron.com/static/D5XODA_3-V27004-C_Catalogo_34SMV1.pdf?xseo=&response-content-disposition=inline%3Bfilename%3D%22volantino.pdf%22",
+ "chain": "Bennet",
+ "downloaded": "2027-01-02",
+ "downloaded_at": "2027-01-02T07:46:16+00:00",
+ "pdf": "https://bennet-cdn.thron.com/static/D5XODA_3-V27004-C_Catalogo_34SMV1.pdf?xseo=&response-content-disposition=inline%3Bfilename%3D%22volantino.pdf%22",
+ "pages": 20,
+ "text_chars": 19401,
+ "sha1": "f35db0fe52affb07115771154a8780c314368820",
+ "recipe": "pdf"
+}

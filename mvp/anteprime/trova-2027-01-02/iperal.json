@@ -1,0 +1,28 @@
+{
+ "catena": "Iperal",
+ "data": "2027-01-02",
+ "secondi": 1,
+ "modo": "senza browser",
+ "mode": "website",
+ "error": "",
+ "alternatives": [
+  "pdf"
+ ],
+ "trovati": [
+  "https://cataloghi.iperal.it/books/Expert-28-dicembre/",
+  "https://cataloghi.iperal.it/books/LaProfumeria18_def/",
+  "https://cataloghi.iperal.it/books/Promo01_APO_SpecialeEpifania_def/",
+  "https://iperal.volantinopiu.com/volantino3004300.html"
+ ],
+ "nuovi": [],
+ "gia_noti": [
+  "https://cataloghi.iperal.it/books/Expert-28-dicembre/",
+  "https://cataloghi.iperal.it/books/LaProfumeria18_def/",
+  "https://cataloghi.iperal.it/books/Promo01_APO_SpecialeEpifania_def/",
+  "https://iperal.volantinopiu.com/volantino3004300.html"
+ ],
+ "scaricati": [],
+ "rimandati": [],
+ "errori": [],
+ "da_scaricare": []
+}
