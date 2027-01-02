@@ -45,17 +45,14 @@
   }
  },
  "Ipercoop": {
-  "metodo": "volantinopiu",
+  "metodo": "browser",
   "domini": [
    "volantinopiu.com",
    "e-coop.it"
   ],
-  "pagina": "https://ipercoop.volantinopiu.com/",
-  "link_volantino": "volantinopiu\\.com/(?:volantino\\d+pv9\\.html|redirect\\d+\\.html\\?id_pv=9$)",
-  "segui": "negozi\\.volantinopiu\\.com/ccno-",
-  "segui_max": 1,
+  "pagina": "https://www.kimbino.it/ipercoop/",
+  "link_volantino": "kimbino\\.it/ipercoop/ipercoop-volantino[a-z0-9-]*-\\d{5,}/?$",
   "luogo": "Milano viale Umbria",
-  "luogo_ricerca": "Viale Umbria, Milano",
   "massimo": 10,
   "modes": {
    "website": {}
@@ -474,13 +471,14 @@
   }
  },
  "Bennet": {
-  "metodo": "volantinopiu",
+  "metodo": "pdf",
   "domini": [
    "bennet.com",
+   "bennet-cdn.thron.com",
    "bennet.volantinopiu.com"
   ],
   "pagina": "https://www.bennet.com/flyer",
-  "link_volantino": "nativa\\.bennet\\.volantinopiu\\.com/volantino\\d+\\.html",
+  "link_volantino": "bennet-cdn\\.thron\\.com/delivery/public/document/bennet/[0-9a-f-]+/[a-z0-9]+/WEB/volantino$",
   "luogo": "Montano Lucino (CO)",
   "massimo": 4,
   "modes": {
@@ -488,12 +486,12 @@
   }
  },
  "Coop Lombardia": {
-  "metodo": "volantinopiu",
+  "metodo": "browser",
   "domini": [
    "coop.volantinopiu.com"
   ],
-  "pagina": "https://negozi.volantinopiu.com/ccno-8001120020451.html?landing=coop",
-  "link_volantino": "volantinopiu\\.com/(?:volantino\\d+pv\\d+\\.html|redirect\\d+\\.html\\?id_pv=\\d+$)",
+  "pagina": "https://www.kimbino.it/coop/",
+  "link_volantino": "kimbino\\.it/coop/coop-volantino(?!-firenze)[a-z0-9-]*-\\d{5,}/?$",
   "luogo": "Milano via Arona (Superstore, pv93) e Novate Milanese (supermercati, pv100)",
   "massimo": 4,
   "modes": {
