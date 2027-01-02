@@ -72,6 +72,23 @@
    "website": {}
   }
  },
+ "L'Isola dei Tesori": {
+  "metodo": "browser",
+  "domini": [
+   "isoladeitesori.it"
+  ],
+  "pagina": "https://www.isoladeitesori.it/volantino/volantino.html",
+  "link_volantino": "isoladeitesori\\.it/volantino/volantino\\.html\\?flyer-id=",
+  "clic": [
+   "PDF"
+  ],
+  "kimbino": false,
+  "massimo": 2,
+  "modes": {
+   "website": {}
+  },
+  "id_volantino": "view\\.inpublish\\.it/\\w+/([a-z0-9-]*isola[a-z0-9-]*)"
+ },
  "Acqua e Sapone": {
   "metodo": "browser",
   "domini": [
