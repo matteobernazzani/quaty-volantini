@@ -539,6 +539,20 @@
    "website": {}
   }
  },
+ "CRAI": {
+  "metodo": "pdf",
+  "domini": [
+   "crai.it"
+  ],
+  "pagina": "https://crai.it/negozi-e-volantini/6058-crai-corbetta",
+  "link_volantino": "strapi\\.crai\\.it/uploads/AP_[^/]+\\.pdf$",
+  "kimbino": false,
+  "massimo": 2,
+  "luogo": "Corbetta (MI), corso Garibaldi 48: centro di distribuzione DNO (Nord Ovest)",
+  "modes": {
+   "website": {}
+  }
+ },
  "MediaWorld": {
   "metodo": "manuale",
   "domini": [
