@@ -270,6 +270,40 @@ AVANTI = ["[aria-label*='next' i]", "[aria-label*='successiv' i]", "[aria-label*
           "[title*='avanti' i]", "[class*='next' i]:visible", "[class*='arrow-right' i]:visible", "button:has-text('›')", "button:has-text('>')"]
 
 
+def premi(pg, ctx, testo, pdf):
+    """preme il pulsante con quel testo, anche dentro i riquadri; un PDF scaricato come file finisce in pdf (quelli aperti nel browser li vede on_resp)"""
+    scaricati = []
+    pg.on("download", scaricati.append)
+    ctx.on("page", lambda nuova: nuova.on("download", scaricati.append))
+    premuto = False
+    for fr in pg.frames:
+        for s in (f"text=/^\\s*{re.escape(testo)}\\s*$/", f"[title='{testo}' i]", f"[aria-label='{testo}' i]"):
+            try:
+                for el in fr.locator(s).all():
+                    if el.is_visible():
+                        el.click(timeout=3000); premuto = True; break
+            except Exception as e:
+                print(f"  «{testo}» non premuto: {str(e).splitlines()[0]}")
+            if premuto:
+                break
+        if premuto:
+            print(f"  premuto «{testo}» in {fr.url[:120]}"); break
+    if not premuto:
+        print(f"  pulsante «{testo}» non trovato; riquadri: {[x.url[:120] for x in pg.frames]}"); return
+    for _ in range(20):
+        time.sleep(1)
+        if pdf or scaricati:
+            break
+    for d in scaricati:
+        try:
+            b = Path(d.path()).read_bytes()
+            if b[:5] == b"%PDF-" and len(b) > 100_000:
+                pdf["url"], pdf["b"] = d.url, b; return
+        except Exception as e:
+            print("  file non scaricato:", e)
+    print(f"  dopo il clic: PDF {'sì' if pdf else 'no'}, schede aperte {[x.url[:150] for x in ctx.pages]}")
+
+
 def slug(s):
     s = "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))   # Tigotà → tigota, NaturaSì → naturasi
     return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-") or "volantino"
@@ -347,6 +381,11 @@ def scarica(url, catena, massimo, luogo="", ignora_pdf=False):
                 pg.wait_for_load_state("networkidle", timeout=20_000)
             except Exception:
                 pass
+        # pulsanti del visualizzatore da premere per avere PDF o pagine ("clic": testi dei pulsanti, es. L'Isola dei Tesori: "PDF")
+        for testo in fonte_per(url, catena)[1].get("clic") or []:
+            if pdf:
+                break
+            premi(pg, ctx, testo, pdf)
         # link a PDF scritti nella pagina
         if not pdf and not ignora_pdf:
             for fr in pg.frames:

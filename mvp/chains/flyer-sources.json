@@ -1,4 +1,5 @@
 {
+ "_note": "Come si trova e si scarica il volantino di ogni catena (memoria del processo \"Carica volantino\", mvp/flyer_browser.py). metodo: volantinopiu = PDF scritto nella pagina VolantinoPiù; browser-luogo = sito che chiede il punto vendita prima di mostrare il volantino; scontrinofelice = scansione del cartaceo su scontrinofelice.it (script previews.py); browser = visualizzatore sfogliabile (immagini o schermate); pdf = PDF sul sito della catena o allegato. pagina + link_volantino (espressione regolare) servono a --trova per cercare da soli i volantini in corso. luogo = punto vendita di riferimento quando il sito lo chiede. Aggiornare a ogni catena nuova o quando un sito cambia. escludi = regex dei link da non scaricare (riviste, viaggi); luogo_ricerca = indirizzo da scrivere nella pagina della catena solo per trovare i volantini del negozio (es. Conad). id_volantino = regex con l'id del volantino negli indirizzi delle risorse caricate, per le pagine fisse (es. Arcaplanet): il link diventa <pagina>?flyer-id=<id>. solo_schermate = true se il visualizzatore non carica le pagine come immagini (es. Issuu): lo sfoglio si ferma solo quando la schermata non cambia più. modes = modalità con cui si può trovare il volantino (website, official, preview): vedi flyer_modes.py; senza modes si usa solo il PDF dal dispositivo. Ricerca automatica (dal 19/12/2026): prima le anteprime (scontrinofelice, poi kimbino.it/<kimbino o nome della catena>/; \"kimbino\": false = non usarlo; confrontavolantini.com escluso dal 22/12/2026), poi la modalità predefinita. visite = quante volte aprire la pagina della catena (Despar: alla prima visita porta alla homepage e ricorda il negozio, alla seconda mostra il volantino). pagina_pdf = parte finale da aggiungere al link del volantino per la pagina che mostra il PDF (Famila: /pdf).",
  "Esselunga": {
   "metodo": "pdf",
   "domini": [
@@ -7,6 +8,7 @@
   "pagina": "https://www.esselunga.it/it-it/promozioni/volantini.esselunga-di-broni.bro.html",
   "link_volantino": "esselunga\\.it/cdn/volantini/promozioni-[^/]+/Zona1-SS-Vol1/.+\\.pdf$",
   "massimo": 8,
+  "note": "Volantini ufficiali: la pagina del negozio elenca i link 'Sfoglia il volantino' (volantino.<nome>.<anno>.<n>.<codice>.ss.1.html); il codice, con maiuscole e minuscole, dà il PDF della Zona 1. Anteprima del cartaceo su scontrinofelice.it, spesso prima dell'ufficiale ma con solo una parte delle pagine. anteprimavolantino.it e il canale YouTube 'Anteprima Volantino' (stesso editore) sono esclusi dal 29/12/2026: i Termini vietano copia ed estrazione.",
   "modes": {
    "website": {},
    "preview": {
@@ -31,6 +33,7 @@
   "escludi": "viaggi|magazine-di-sostenibilita",
   "luogo": "Milano",
   "massimo": 4,
+  "note": "Senza punto vendita non si sfoglia: si scrive Milano e si prende il primo risultato. Visualizzatore leaflets.schwarz: il PDF arriva nel JSON (pdfUrl). La ricerca sul sito trova solo i cataloghi: il settimanale si apre con il link ricavato dalle date dell'anteprima.",
   "modes": {
    "default": "official",
    "website": {},
@@ -54,6 +57,7 @@
   "link_volantino": "kimbino\\.it/ipercoop/ipercoop-volantino[a-z0-9-]*-\\d{5,}/?$",
   "luogo": "Milano viale Umbria",
   "massimo": 10,
+  "note": "Dal 2/1/2027 si usa kimbino.it al posto di VolantinoPiù, i cui termini vietano di riprodurre i contenuti; il sito ufficiale Coop rimanda solo a VolantinoPiù. Immagini senza testo, letto a vista. Kimbino non dice la cooperativa: prima di caricare controllare in ultima pagina che valga per la Lombardia (riferimento: Milano viale Umbria).",
   "modes": {
    "website": {}
   }
@@ -65,6 +69,7 @@
    "promomediaeng.it"
   ],
   "pagina": "https://www.arcaplanet.it/volantino-mese",
+  "note": "Pagina fissa (volantino-mese) con il visualizzatore PromoMedia: immagini volantinoggi.promomediaeng.it/api/Resources/Flyers/<id>/<n>.webp. La ricerca riconosce il volantino dall'id nel riquadro del visualizzatore (arcaplanet.volantinoggi.it/fr/<id>) o nelle immagini e lo segna come volantino-mese?flyer-id=<id>. Ha funzionato anche il 21/12 (volantino 16152, 36 pagine, solo immagini: prezzi letti a vista, build_arcaplanet_<ddmm>.py).",
   "link_volantino": "arcaplanet\\.it/volantino-mese\\?flyer-id=\\d+",
   "id_volantino": "volantinoggi\\.(?:it/fr|promomediaeng\\.it/api/Resources/Flyers)/(\\d+)",
   "massimo": 2,
@@ -72,12 +77,31 @@
    "website": {}
   }
  },
+ "L'Isola dei Tesori": {
+  "metodo": "browser",
+  "domini": [
+   "isoladeitesori.it"
+  ],
+  "pagina": "https://www.isoladeitesori.it/volantino/volantino.html",
+  "link_volantino": "isoladeitesori\\.it/volantino/volantino\\.html",
+  "clic": [
+   "PDF",
+   "Pagine"
+  ],
+  "kimbino": false,
+  "massimo": 2,
+  "modes": {
+   "website": {}
+  },
+  "note": ""
+ },
  "Acqua e Sapone": {
   "metodo": "browser",
   "domini": [
    "acquaesapone.it",
    "issuu.com"
   ],
+  "note": "Volantino su Issuu (acquasapone-oltrelaconvenienza): nessun PDF, solo schermate a bassa risoluzione; scegliere il volantino dell'area (es. Cesar).",
   "pagina": "https://issuu.com/acquasapone-oltrelaconvenienza",
   "link_volantino": "issuu\\.com/acquasapone-oltrelaconvenienza/docs/a_s_cesar_[^/?#\"']+",
   "massimo": 2,
@@ -101,6 +125,7 @@
   "luogo": "Lombardia (punto vendita anacanId 006548)",
   "luogo_ricerca": "Via Bernardo Quaranta 42, Milano",
   "massimo": 8,
+  "note": "Volantini Conad per regione e punto vendita (parametro anacanId=006548 nei link): più volantini insieme (regionale, catalogo Natale, Convenienti sempre, Caro vita…). Il sito scarica il PDF (solo immagini, senza testo).",
   "modes": {
    "default": "official",
    "website": {},
@@ -121,6 +146,7 @@
   "pagina": "https://volantino.aldi.it/",
   "link_volantino": "volantino\\.aldi\\.it/aldi_[a-z0-9_]+(?:/page/\\d+)?/?$",
   "massimo": 4,
+  "note": "Volantino nazionale su volantino.aldi.it (es. aldi_offerte_da_lunedi_7_dicembre): il PDF arriva dal visualizzatore.",
   "modes": {
    "website": {}
   }
@@ -134,6 +160,7 @@
   "link_volantino": "carrefour\\.it/volantino/.+/\\d{4,}$",
   "luogo": "Assago viale Milanofiori (Carrefour Iper, negozio 0417)",
   "massimo": 6,
+  "note": "Volantino per punto vendita: carrefour.it/volantino/<negozio>/<codice negozio>/<titolo>/<id>. Il visualizzatore dà le immagini delle pagine (niente PDF) e un po' di testo. Negozio di riferimento: Carrefour Iper Assago Milanofiori (0417).",
   "modes": {
    "website": {}
   }
@@ -149,6 +176,7 @@
   "luogo": "Milano, via Gaetano Strigelli 16 (punto vendita milano-8)",
   "massimo": 8,
   "parametro_pdf": "showPdf=true",
+  "note": "Volantini per punto vendita su flyer.eurospin.com (Milano via Strigelli, milano-8): settimanale, Fresche offerte, cataloghi. Con ?showPdf=true il sito dà il PDF.",
   "modes": {
    "website": {},
    "official": {
@@ -171,6 +199,7 @@
   ],
   "pagina": "https://www.mdspa.it/",
   "massimo": 2,
+  "note": "Sul sito non c'è una ricerca automatica. Volantino ufficiale: PDF a indirizzo fisso (edizione sud-macel-gastro, riconosciuto dall'impronta del contenuto). Anteprima del cartaceo su scontrinofelice.it, riconosciuta dal titolo con le date.",
   "modes": {
    "default": "preview",
    "official": {
@@ -197,6 +226,7 @@
   "massimo": 8,
   "escludi": "Viaggi|/books/ifpi",
   "luogo": "Iperal Fuentes (negozio predefinito della pagina promozioni)",
+  "note": "Pagina promozioni: volantino principale su iperal.volantinopiu.com/volantino<id>.html, 'Ancora più offerte' su iperal.volantinopiu.com/ws/ancora_piu_offerte.php, cataloghi su cataloghi.iperal.it/books/<nome>/ (Natale, Giocattolo, Idee regalo, Expert). Esclusi Iperal Viaggi e ifpi.",
   "modes": {
    "website": {}
   }
@@ -210,6 +240,7 @@
   "link_volantino": "digitalflyers-ceu\\.supersigma\\.com/punti-vendita/sigma-di-milano-maira/promozioni/[a-z0-9-]+/?$",
   "link_promozione": "https://digitalflyers-ceu.supersigma.com/punti-vendita/sigma-di-milano-maira/promozioni/{alias}",
   "massimo": 8,
+  "note": "Insegna Sigma, negozio di riferimento Milano via Val Maira 11 (dal 21/12/2026; prima OK Sigma Porta Romana, che ha un volantino diverso). Logica che ha funzionato il 21/12: 1) anteprima Kimbino, link sigma-volantino-GG-MM-AAAA-<id> (pagine complete, uguali al PDF ufficiale; 'volantino-ok' e 'volantino-superstore' sono le insegne OK Sigma e Superstore: si caricano anche loro, build_sigma_edizioni_1712.py); 2) per i prezzi, se Matteo manda il PDF ufficiale (SIG2026NNSGM), ha il testo: flyer.py prepara + build_sigma_<ddmm>.py. Sito: visualizzatore digitalflyer, promozione sigma-promo-NN (ignora_pdf). supersigma.com/wp-content …/volantinoweb-ap25.pdf è l'edizione Puglia 3-13/12.",
   "ignora_pdf": true,
   "modes": {
    "website": {}
@@ -225,6 +256,7 @@
   "link_promozione": "https://volantini.iper.it/punti-vendita/iper-arese/promozioni/{alias}",
   "pdf_da_link": "/volantino.pdf",
   "massimo": 8,
+  "note": "Promozioni del punto vendita Iper Arese su volantini.iper.it; il PDF di ogni promozione è <link>/volantino.pdf.",
   "modes": {
    "website": {}
   }
@@ -238,6 +270,7 @@
   "pagina": "https://pam.volantinopiu.com/",
   "link_volantino": "pam\\.volantinopiu\\.com/+volantino\\d+\\.html",
   "massimo": 4,
+  "note": "Tutti i volantini PAM su pam.volantinopiu.com/volantino<id>.html (più zone e formati insieme): caricare solo quelli validi per Milano/Lombardia (ultima pagina); quello di riferimento di Matteo è volantino2987400.",
   "modes": {
    "website": {}
   }
@@ -251,6 +284,7 @@
   "link_volantino": "ilgigante\\.net/volantini/dettaglio/?\\?flyer-id=\\d+&punto=5",
   "luogo": "Milano Lorenteggio, via Lorenteggio 3 (punto=5)",
   "massimo": 8,
+  "note": "Scheda del punto vendita con le promozioni in corso; ogni volantino è ilgigante.net/volantini/dettaglio/?flyer-id=<id>&punto=5.",
   "modes": {
    "website": {}
   }
@@ -266,6 +300,7 @@
   "solo_browser": true,
   "massimo": 4,
   "link_testo": "https://www\\.spesaonline\\.unes\\.it/medias/[^'\"\\s)]+",
+  "note": "Pagina del volantino del negozio Milano via Vallazze (unes.it/it/volantino/63-milano): il PDF è nel codice della pagina, downloadFlyer('https://www.spesaonline.unes.it/medias/<nome>.pdf?context=…'); il nome del PDF (es. p25-26-RIDOTTO) identifica il volantino.",
   "modes": {
    "website": {}
   }
@@ -280,6 +315,7 @@
   "link_volantino": "insmercato-cdn\\.it/insmercato/volantino/(?:\\d+/[a-z0-9]+/[A-Z]|speciali/[a-z0-9-]+)/?$",
   "solo_browser": true,
   "massimo": 4,
+  "note": "La pagina volantino/ elenca i negozi con data-code (edizione, A per Milano) e le edizioni in corso in data-edition-one/two (es. 26/asdfgh, 25/ploqaw): il volantino è insmercato-cdn.it/insmercato/volantino/<edizione>/A/. Cataloghi speciali su …/volantino/speciali/<nome>/ (homepage).",
   "link_costruito": {
    "regex": "data-edition-(?:one|two)=\"(\\d+/[a-z0-9]+)\"",
    "url": "https://insmercato-cdn.it/insmercato/volantino/{0}/A/"
@@ -299,6 +335,7 @@
   "link_volantino": "journalextra\\.dm-drogeriemarkt\\.it/[a-z0-9_-]+",
   "solo_browser": true,
   "massimo": 4,
+  "note": "La homepage linka il volantino 'conviene sempre express' su journalextra.dm-drogeriemarkt.it/<nome>/ (sfogliabile, immagini). Il Journal mensile non è linkato: si carica dal PDF o dal link di Matteo.",
   "modes": {
    "website": {}
   }
@@ -313,7 +350,8 @@
   "massimo": 4,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Il sito ufficiale (penny.it/sfoglia-il-volantino-mobile, visualizzatore ShopFully) dà solo la copertina: un PDF per pagina. Si usa kimbino.it/penny: volantino quindicinale (gio-mer) e cataloghi, immagini senza testo. Il titolo \"anteprima dal GG/MM\" di Kimbino non è un volantino: vale solo se c'è il link."
  },
  "Basko": {
   "metodo": "browser",
@@ -325,7 +363,8 @@
   "massimo": 8,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Il sito ufficiale (basko.it/volantino-offerte/<id>, es. 404 Natale iper) dai server di GitHub risponde 403 anche col browser: si usa kimbino.it/basko (ricetta Kimbino, pagine complete, provato il 20/12/2026). Edizioni Iper e Super diverse nello stesso periodo; offerte quasi tutte 'solo con Prima Card'. Altre anteprime da passare a mano: basko.it/promo, portavolantino.it/basko."
  },
  "Despar": {
   "metodo": "browser",
@@ -342,7 +381,8 @@
   "luogo": "Bressanone, via Bastioni Minori 4 (negozio 7)",
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Pagina fissa del negozio 7 (Despar Bressanone, Alto Adige; un altro negozio = altro numero). Il volantino sfogliabile è un riquadro iPaper volantino.despar.it/leaflet-despar/<edizione>/ (es. 2026-os26-2026-ds-alto-adige): il link cambia a ogni volantino e lo identifica. Pagine come immagini complete nell'ordine giusto (provato il 22/12/2026, 21 su 21); il PDF, che ha il testo, si scarica a mano dal visualizzatore. Edizioni per insegna (ds = Despar; Eurospar e Interspar diverse) e per regione. Niente Kimbino: le edizioni di altre regioni sono di altri concessionari."
  },
  "Famila": {
   "metodo": "browser",
@@ -359,7 +399,8 @@
   "luogo": "Famila Superstore San Giuliano Milanese-Civesio",
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Piattaforma digitalflyer (come Iper e Sigma), concessionario Maxi Di (Famila Nord). Promozioni del negozio San Giuliano Milanese-Civesio; <link>/pdf mostra il PDF. Più volantini insieme: store-natale (Buone Feste, principale), store-sapori-regionali-N (Prodotti del territorio), Selex, Grandi Marche. Esclusi Maxiclick (prenotazione online) e Prodotti sponsor (punti)."
  },
  "Tigros": {
   "metodo": "browser",
@@ -371,7 +412,8 @@
   "massimo": 3,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Il sito ufficiale (tigros.it/volantini/, ogni volantino /volantini/<numero> con il pulsante Scarica = PDF con testo) risponde 403 ai server di GitHub: non si usa in automatico. Si usa kimbino.it/tigros (ricetta Kimbino, 32 pagine su 32 il 22/12/2026, uguali al PDF). Se Matteo manda il PDF ufficiale si parte da quello: ha il testo. Volantino unico per tutti i negozi, escluso Cornaredo."
  },
  "Galassia": {
   "metodo": "browser",
@@ -387,7 +429,8 @@
   "luogo": "Galassia Piacenza, via Gorgni 20/A",
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Piattaforma digitalflyer (Maxi Di, come Famila). Promozioni del negozio di Piacenza; <link>?showPdf=true mostra il PDF. iperfamila-natale = Buone Feste (principale); in più cataloghi giocattoli, tavola delle feste, tecnologia, regali e Grandi Marche."
  },
  "C+C Maxigross": {
   "metodo": "pdf",
@@ -395,7 +438,8 @@
    "ccmaxigross-online.it"
   ],
   "kimbino": false,
-  "modes": {}
+  "modes": {},
+  "note": "Cash and carry del gruppo Maxi Di. Nessun volantino sul sito ufficiale (ccmaxigross-online.it, solo catalogo). centrovolantini.it (node/190) escluso: i suoi Termini (node/48) vietano copia ed estrazione automatica, come confrontavolantini.com. Solo PDF mandato da Matteo. Prima di caricare: verificare in copertina se i prezzi sono IVA esclusa o riservati a chi ha la tessera/partita IVA."
  },
  "NaturaSì": {
   "metodo": "pdf",
@@ -404,7 +448,8 @@
   ],
   "pdf_da": "https://www.naturasi.it/offerte",
   "kimbino": false,
-  "modes": {}
+  "modes": {},
+  "note": "naturasi.it blocca i server di GitHub (Cloudflare \"you have been blocked\", 22/12/2026): non si aggira. Solo PDF mandato da Matteo: naturasi.it/offerte → scheda del volantino (Offerte del mese, Offerte freschi, Offerte erboristeria) → Scarica. I PDF hanno il testo."
  },
  "Tigotà": {
   "metodo": "browser",
@@ -423,6 +468,7 @@
   "modes": {
    "website": {}
   },
+  "note": "Pagina fissa https://volantino.tigota.it/volantino/index.html (sfogliabile FlipHTML5): ogni mese cambia il contenuto. javascript/config.js dà il nome del PDF del mese (identifica il volantino, ma il file non è pubblicato: 404) e le pagine files/page/<N>.jpg, 2053x3000, che si scaricano una per una. Nessun testo.",
   "immagini_pagine": {
    "pagina": "https://volantino.tigota.it/volantino/javascript/config.js",
    "regex": "\"l\":\"(files/page/\\d+\\.jpg)\"",
@@ -443,7 +489,8 @@
   "luogo": "volantino unico PiùMe / IperSoap",
   "modes": {
    "website": {}
-  }
+  },
+  "note": "La pagina ha due PDF ufficiali con testo: volantino PiùMe (PROMO-<n>-<anno>-COMPLETO…) e catalogo Confezioni di Natale. L'insegna dei negozi è PiùMe o IperSoap."
  },
  "Caddy's": {
   "metodo": "pdf",
@@ -451,7 +498,8 @@
    "caddys.it"
   ],
   "kimbino": false,
-  "modes": {}
+  "modes": {},
+  "note": "Il volantino di caddys.it/nuovo-volantino.html è nel visualizzatore ShopFully (viewer-whitelabel.shopfully.cloud, next.doveconviene.it): i Termini di ShopFully (2.1) ammettono solo l'uso personale e non commerciale, quindi non si scarica. caddys.it/offerte/volantino.html è il negozio online: 1216 prodotti, prezzi diversi dal volantino e nessuna data. Solo PDF mandato da Matteo."
  },
  "DPiù": {
   "metodo": "browser",
@@ -468,7 +516,8 @@
   "luogo": "Dpiù Castelfranco Emilia (MO), via del Maniscalco 30",
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Piattaforma digitalflyer (Maxi Di, come Famila e Galassia). Promozioni del negozio di Castelfranco Emilia; <link>/pdf mostra il PDF. Volantino quindicinale più cataloghi (La tua tavola delle feste)."
  },
  "Bennet": {
   "metodo": "pdf",
@@ -483,7 +532,8 @@
   "massimo": 4,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Dal 2/1/2027 si usa il PDF ufficiale del sito Bennet (pulsante 'Scarica il volantino' di bennet.com/flyer, server bennet-cdn.thron.com), con testo e pagine complete: niente più VolantinoPiù, i cui termini vietano di riprodurre i contenuti. Nelle condizioni del sito Bennet nessun divieto (lette il 2/1/2027). Il nome del PDF dice l'edizione (es. ..._Lombardia_...). Più volantini insieme (principale, Offerte Extra, tematici). Il bollino 'Bennet Club' è un'immagine: va controllato a vista."
  },
  "Coop Lombardia": {
   "metodo": "browser",
@@ -496,7 +546,8 @@
   "massimo": 4,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Dal 2/1/2027 si usa kimbino.it al posto di VolantinoPiù, i cui termini vietano di riprodurre i contenuti; il sito ufficiale Coop rimanda solo a VolantinoPiù. Immagini senza testo, letto a vista. Tra i volantini Coop di Kimbino ci sono anche altre cooperative (es. Firenze, esclusa): prima di caricare leggere l'elenco dei negozi in ultima pagina e tenere solo la Lombardia. Ogni promozione ha più edizioni per formato e provincia: su Kimbino se ne trovano meno che su VolantinoPiù."
  },
  "Todis": {
   "metodo": "todis",
@@ -509,7 +560,8 @@
   "massimo": 8,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Discount del Centro-Sud. todis.it/volantini-<regione>/ elenca i volantini; il visualizzatore (DearFlip, 20 pagine) è in todis.it/volantini/<regione>/: lazio, lazio-macelleria, lazio-macelleria-pescheria, umbria-toscana, abruzzo-marche-molise, puglia, campania-calabria, sicilia. Le edizioni si somigliano molto: leggere LAZIO e per le altre solo le differenze. Prezzo valido solo con l'app Todis quando la pagina lo dice, con accanto quello senza app. In alcune edizioni i prezzi arancioni si vedono a metà nel visualizzatore: confrontarli con adriatico o sicilia. Primo caricamento a mano il 28/12/2026; processo automatico non ancora provato."
  },
  "Gulliver": {
   "metodo": "smt-digitalflyer",
@@ -522,7 +574,8 @@
   "massimo": 3,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Supermercati Alfi in AL, AT, CN, GE, SV, MI, PV, PC. La scheda del negozio elenca i volantini in corso; promo.supergulliver.it (stessa piattaforma di Sigma) dà i prodotti come testo: nome, marca, formato, prezzo, prezzo pieno, prezzo al kg. Il volantino di un GulliverPiù ha anche le pagine 24-36 riservate a quei negozi: si sfoglia bene in promo.supergulliver.it/viewer/punti-vendita/<negozio>/promozioni/<promozione> (due pagine alla volta). Copia sfogliabile (senza le pagine GulliverPiù): confrontavolantini.com/anteprima/anteprima-nuovo-volantino-gulliver (frecce della tastiera per girare pagina). Le offerte 'Scontatissimi' valgono pochi giorni e solo con Gulli Card. Catalogo Natale e rivista Gulli: non caricati. Primo caricamento a mano il 28/12/2026; processo automatico non ancora provato."
  },
  "Decò": {
   "metodo": "manuale",
@@ -535,7 +588,8 @@
   "massimo": 2,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Solo Gruppo Arena. PDF di sole immagini: 1-SUPERSTORE (Iperstore e Superstore) e 2-DECO-SUPERMERCATI (Supermercati, Maxistore, Local). Non caricati: Gourmet (due negozi) e Favignana. Le Decò di Campania e altre regioni sono di Multicedi, con altri volantini. CARD = prezzo con carta Unica."
  },
  "CRAI": {
   "metodo": "pdf",
@@ -549,7 +603,8 @@
   "luogo": "Corbetta (MI), corso Garibaldi 48: centro di distribuzione DNO (Nord Ovest)",
   "modes": {
    "website": {}
-  }
+  },
+  "note": "La pagina del negozio ha il link 'Leggi il volantino' al PDF ufficiale (4 pagine, solo immagini). Il nome del PDF dice insegna e centro: CUOR_DI_CRAI_DNO. Ogni centro (DNO, Ama, A.R.Ce.V, Mediterranea, Sardegna, Supercentro, Tirreno) e ogni insegna (Cuor di CRAI, CRAI, CRAI Extra) ha un volantino proprio. Il codice etico, anch'esso PDF su strapi, non inizia con AP_. Nessun divieto di copia trovato sul sito il 2/1/2027."
  },
  "MediaWorld": {
   "metodo": "manuale",
@@ -562,7 +617,8 @@
   "massimo": 1,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Visualizzatore FlipHTML5 dentro la pagina strumenti.mediaworld.it/<nome>: freccia destra = due pagine, si legge ingrandendo l'area di una pagina. Prezzi solo con carta MediaWorld Club; il barrato è il prezzo senza carta. Lo sconto stampato serve da controllo."
  },
  "Toys Center": {
   "metodo": "manuale",
@@ -575,7 +631,8 @@
   "massimo": 2,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Visualizzatore Publitas: catalogo.toyscenter.it apre l'ultimo volantino, poi /page/2-3, /page/4-5… Il testo delle pagine è nella descrizione delle immagini, da controllare a vista. Prezzi spesso solo con carta fedeltà; per i 3x2 si carica il prezzo stampato dei 3 pezzi."
  },
  "Prénatal": {
   "metodo": "manuale",
@@ -588,7 +645,8 @@
   "massimo": 2,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Visualizzatore Publitas come Toys Center (stesso gruppo). Al 29/12/2026 nessun volantino in corso: l'ultimo era 1-24/12 e prenatal.com/volantino dice 'promo terminata'. catalogo.prenatal.com mostra solo guide senza date: non si caricano. Le promozioni online con sconti a quantità (Crazy Days) non sono un volantino."
  },
  "IKEA": {
   "metodo": "manuale",
@@ -601,6 +659,7 @@
   "massimo": 1,
   "modes": {
    "website": {}
-  }
+  },
+  "note": "Non è un volantino ma l'elenco Offerte IKEA Family: prezzo, prezzo normale e date scritti nella pagina; condizione 'con IKEA Family'. Si caricano solo le offerte con data di fine. Al 30/12/2026: 95 articoli natalizi che finiscono il 31/12, non caricati. Outlet e 'Prezzo solo in negozio' (423 articoli) non indicano una data di fine: non si caricano. Nel sito italiano trovate solo le condizioni di vendita, nessuna condizione sull'uso dei contenuti."
  }
 }
